@@ -311,25 +311,25 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
 <section class="slide divs" aria-label="第三部分 實體化">
   <div class="wrap">
     <div class="big">參</div>
-    <h2>實體化：電機系的零件</h2>
-    <p class="lead">把滑鼠換成真正的感測器。同一個網頁直接當作展場程式，Arduino 透過 USB 把感測值送進瀏覽器，觀眾用手、用聲音、用燈籠走完六句詩。</p>
+    <h2>實體化：投影＋感測器</h2>
+    <p class="lead">不放任何實體道具，觀眾只用雙手和聲音。投影幕呈現詩境，攝影機看手、麥克風聽聲音，同一個網頁直接當展場程式。</p>
   </div>
 </section>
 
 <section class="slide" aria-label="每一步用什麼零件">
   <div class="wrap">
-    <div class="kicker">一、每一步用什麼零件</div>
-    <h2 style="margin-bottom:14px">一句詩，一組感測器</h2>
+    <div class="kicker">一、每一步怎麼偵測</div>
+    <h2 style="margin-bottom:14px">以手為主，聲音為輔</h2>
     <table class="tbl">
-      <thead><tr><th>詩句</th><th>觀眾動作</th><th>輸入零件</th><th>實體回饋</th></tr></thead>
+      <thead><tr><th>詩句</th><th>觀眾動作</th><th>感測方式</th><th>投影幕上的回饋</th></tr></thead>
       <tbody>
-        <tr><td>進入／離開</td><td>站上腳印、離開</td><td><b>VL53L0X 雷射測距</b><small>量到 1.5 公尺內有人站定 2 秒就開始；離開 10 秒重置</small></td><td>投影從黑白亮起<span class="tag">投影機</span></td></tr>
-        <tr><td>洞口霞蒸</td><td>在天空前左右揮手</td><td><b>HC-SR04 超音波 ×2</b><small>左右各一顆，手輪流擋過兩邊就算「揮一下」</small></td><td>霞光暈染、風聲<span class="tag">WS2812 燈條轉暖橘</span></td></tr>
-        <tr><td>草色喧</td><td>按住台座上的花苞</td><td><b>MPR121 電容觸控</b><small>4 個 3D 列印花苞，內貼銅箔當電極</small></td><td>花開<span class="tag">花苞內 WS2812 燈珠：發光→熄滅</span></td></tr>
-        <tr><td>此中佳景勝桃源</td><td>從底座拿起燈籠</td><td><b>磁簧開關＋磁鐵</b><small>燈籠底部藏磁鐵，拿起時開關斷開</small></td><td>洞穴點亮<span class="tag">燈籠內 LED 亮起</span></td></tr>
-        <tr><td>仙蹤未卜棲何處</td><td>傾斜燈籠四處照</td><td><b>MPU-6050 六軸姿態</b><small>燈籠往哪裡傾斜，畫面上的光就往哪裡移</small></td><td>靠近佛像時燈籠震動<span class="tag">震動馬達</span></td></tr>
-        <tr><td>惟聽怒濤</td><td>對著海拍手、吶喊</td><td><b>MAX4466 麥克風</b><small>聲音越大浪越高，累積三次拍岸</small></td><td>拍岸震動<span class="tag">低音喇叭</span><span class="tag">燈條閃白</span></td></tr>
-        <tr><td>曉夜喧</td><td>轉動時間旋鈕</td><td><b>EC11 旋轉編碼器</b><small>3D 列印日月造型旋鈕</small></td><td>天色轉夜<span class="tag">燈條轉靛藍</span></td></tr>
+        <tr><td>進入／離開</td><td>走到投影幕前站定</td><td><b>VL53L0X 雷射測距</b><small>1.5 公尺內有人站定 2 秒就開始；離開 10 秒重置</small></td><td>黑白詩境亮起，海浪聲淡入</td></tr>
+        <tr><td>洞口霞蒸</td><td>對著天空左右揮手</td><td><b>攝影機＋手部追蹤</b><small>MediaPipe 追蹤手掌位置與速度</small></td><td>霞光從揮手處暈開、風聲</td></tr>
+        <tr><td>草色喧</td><td>手掌停在發光的花苞上</td><td><b>攝影機＋手部追蹤</b><small>手停在同一點 1.2 秒就算「按住」</small></td><td>花一朵朵開出來</td></tr>
+        <tr><td>此中佳景勝桃源</td><td>手掌對準洞口燈火</td><td><b>攝影機＋手部追蹤</b><small>手掌移到燈火位置並張開</small></td><td>光從洞口擴散，整個洞上色</td></tr>
+        <tr><td>仙蹤未卜棲何處</td><td>手掌當燈，四處照</td><td><b>攝影機＋手部追蹤</b><small>掌心座標就是光圈位置</small></td><td>洞穴亮起，找到佛像響鐘聲</td></tr>
+        <tr><td>惟聽怒濤</td><td>對著海拍手、吶喊</td><td><b>MAX4466 麥克風</b><small>聲音越大浪越高，累積三次拍岸</small></td><td>浪拍岸、水花、畫面震動</td></tr>
+        <tr><td>曉夜喧</td><td>手在空中畫圓</td><td><b>攝影機＋手部追蹤</b><small>手繞一圈，旋鈕就轉一格</small></td><td>畫面上的曉夜旋鈕轉動，天色轉夜</td></tr>
       </tbody>
     </table>
   </div>
@@ -350,6 +350,8 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
 .pt .ph .nf{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:10px;color:#555;font-size:13px}
 .pt .ph.err img{display:none}.pt .ph.err .nf{display:grid}
 .pt .tx{padding:9px 11px 10px}
+.six .ph{aspect-ratio:16/9}.six .ph svg{height:100%}
+@media(max-width:600px){.six{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .pt b{display:block;font-size:15px}
 .pt small{display:block;color:var(--mute);font-size:13px;line-height:1.45;margin-top:2px}
 .pt .cr{font-size:11px;color:#7d8184;margin-top:5px;line-height:1.35}
@@ -359,55 +361,35 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
 </style>
 <section class="slide" aria-label="零件長這樣">
   <div class="wrap">
-    <div class="kicker">一之二、零件長這樣</div>
-    <h2 style="margin-bottom:14px">十種零件，都放得進台座</h2>
-    <div class="parts">
-      <div class="pt"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Arduino_Uno_-_R3.jpg?width=420" alt="Arduino Uno 照片" loading="lazy" onerror="this.parentNode.classList.add('err')"><span class="nf">照片需在網址版<br>（GitHub Pages）顯示</span></div><div class="tx"><b>Arduino Uno</b><small>控制器：讀取所有感測器</small><div class="cr">SparkFun Electronics · CC BY 2.0<br><a href="https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div>
-      <div class="pt"><div class="ph"><svg viewBox="0 0 260 195" role="img" aria-label="VL53L0X 模組示意圖"><rect width="260" height="195" fill="#f3f1ec"/><rect x="55" y="28" width="150" height="120" rx="8" fill="#5b3f8c"/><circle cx="72" cy="45" r="6" fill="#f3f1ec"/><circle cx="188" cy="45" r="6" fill="#f3f1ec"/><rect x="108" y="58" width="44" height="26" rx="3" fill="#1b1b1f"/><circle cx="120" cy="71" r="5" fill="#3a3550"/><circle cx="140" cy="71" r="5" fill="#3a3550"/><g fill="#d8b45a"><circle cx="75" cy="132" r="5"/><circle cx="97" cy="132" r="5"/><circle cx="119" cy="132" r="5"/><circle cx="141" cy="132" r="5"/><circle cx="163" cy="132" r="5"/><circle cx="185" cy="132" r="5"/></g><g font-size="8" fill="#fff" text-anchor="middle" font-family="sans-serif"><text x="75" y="120">VIN</text><text x="97" y="120">GND</text><text x="119" y="120">SCL</text><text x="141" y="120">SDA</text><text x="163" y="120">GP1</text><text x="185" y="120">XSH</text></g><text x="130" y="178" font-size="12" fill="#6b6b6b" text-anchor="middle" font-family="sans-serif">示意圖</text></svg></div><div class="tx"><b>VL53L0X 雷射測距</b><small>進入／離開：偵測有人站定</small><div class="cr">找不到開放授權照片，此為示意圖</div></div></div>
-      <div class="pt"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/SparkFun_HC-SR04_Ultrasonic-Sensor_13959-01a.jpg?width=420" alt="HC-SR04 超音波 照片" loading="lazy" onerror="this.parentNode.classList.add('err')"><span class="nf">照片需在網址版<br>（GitHub Pages）顯示</span></div><div class="tx"><b>HC-SR04 超音波</b><small>洞口霞蒸：左右各一顆偵測揮手</small><div class="cr">SparkFun · CC BY 2.0<br><a href="https://commons.wikimedia.org/wiki/File:SparkFun_HC-SR04_Ultrasonic-Sensor_13959-01a.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div>
-      <div class="pt"><div class="ph"><svg viewBox="0 0 260 195" role="img" aria-label="MPR121 模組示意圖"><rect width="260" height="195" fill="#f3f1ec"/><rect x="30" y="30" width="200" height="118" rx="8" fill="#1f5fa8"/><g fill="#d8b45a"><circle cx="42" cy="44" r="5"/><circle cx="58" cy="44" r="5"/><circle cx="74" cy="44" r="5"/><circle cx="90" cy="44" r="5"/><circle cx="106" cy="44" r="5"/><circle cx="122" cy="44" r="5"/><circle cx="138" cy="44" r="5"/><circle cx="154" cy="44" r="5"/><circle cx="170" cy="44" r="5"/><circle cx="186" cy="44" r="5"/><circle cx="202" cy="44" r="5"/><circle cx="218" cy="44" r="5"/></g><g font-size="7" fill="#fff" text-anchor="middle" font-family="sans-serif"><text x="42" y="60">0</text><text x="58" y="60">1</text><text x="74" y="60">2</text><text x="90" y="60">3</text><text x="106" y="60">4</text><text x="122" y="60">5</text><text x="138" y="60">6</text><text x="154" y="60">7</text><text x="170" y="60">8</text><text x="186" y="60">9</text><text x="202" y="60">10</text><text x="218" y="60">11</text></g><rect x="112" y="78" width="36" height="36" rx="3" fill="#1b1b1f"/><g fill="#d8b45a"><circle cx="78" cy="134" r="5"/><circle cx="99" cy="134" r="5"/><circle cx="120" cy="134" r="5"/><circle cx="141" cy="134" r="5"/><circle cx="162" cy="134" r="5"/><circle cx="183" cy="134" r="5"/></g><text x="130" y="178" font-size="12" fill="#6b6b6b" text-anchor="middle" font-family="sans-serif">示意圖（上排 0–11 為觸控電極）</text></svg></div><div class="tx"><b>MPR121 電容觸控</b><small>草色喧：4 個花苞的觸控</small><div class="cr">找不到開放授權照片，此為示意圖</div></div></div>
-      <div class="pt"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/16346-SMD_LED_-_RGB_WS2812B_Strip_of_50_-02.jpg?width=420" alt="WS2812B 燈條 照片" loading="lazy" onerror="this.parentNode.classList.add('err')"><span class="nf">照片需在網址版<br>（GitHub Pages）顯示</span></div><div class="tx"><b>WS2812B 燈條</b><small>花苞燈珠、氛圍燈</small><div class="cr">SparkFun Electronics · CC BY 2.0<br><a href="https://commons.wikimedia.org/wiki/File:16346-SMD_LED_-_RGB_WS2812B_Strip_of_50_-02.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div>
-      <div class="pt"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Reed_switch_(aka).jpg?width=420" alt="磁簧開關 照片" loading="lazy" onerror="this.parentNode.classList.add('err')"><span class="nf">照片需在網址版<br>（GitHub Pages）顯示</span></div><div class="tx"><b>磁簧開關</b><small>此中佳景勝桃源：拿起燈籠</small><div class="cr">André Karwath · CC BY-SA 2.5<br><a href="https://commons.wikimedia.org/wiki/File:Reed_switch_(aka).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div>
-      <div class="pt"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/GY-521_MPU-6050_Module_3_Axis_Gyroscope_+_Accelerometer_0487.jpg?width=420" alt="MPU-6050 六軸 照片" loading="lazy" onerror="this.parentNode.classList.add('err')"><span class="nf">照片需在網址版<br>（GitHub Pages）顯示</span></div><div class="tx"><b>MPU-6050 六軸</b><small>仙蹤未卜：傾斜燈籠控制光</small><div class="cr">Nevit Dilmen · CC BY-SA 3.0<br><a href="https://commons.wikimedia.org/wiki/File:GY-521_MPU-6050_Module_3_Axis_Gyroscope_%2B_Accelerometer_0487.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div>
-      <div class="pt"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vibration_motors.jpg?width=420" alt="震動馬達 照片" loading="lazy" onerror="this.parentNode.classList.add('err')"><span class="nf">照片需在網址版<br>（GitHub Pages）顯示</span></div><div class="tx"><b>震動馬達</b><small>靠近佛像時燈籠震動</small><div class="cr">Tiia Monto · CC BY-SA 3.0<br><a href="https://commons.wikimedia.org/wiki/File:Vibration_motors.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div>
-      <div class="pt"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Adafruit_MAX9814_AGC_Mic_Amp-2855.jpg?width=420" alt="MAX4466 麥克風模組 照片" loading="lazy" onerror="this.parentNode.classList.add('err')"><span class="nf">照片需在網址版<br>（GitHub Pages）顯示</span></div><div class="tx"><b>MAX4466 麥克風模組</b><small>惟聽怒濤：拍手、吶喊</small><div class="cr">照片為外觀相近的 MAX9814 · Raimond Spekking · CC BY-SA 4.0<br><a href="https://commons.wikimedia.org/wiki/File:Adafruit_MAX9814_AGC_Mic_Amp-2855.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div>
-      <div class="pt"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/SparkFun_rotary-encoder_15659597894_o.jpg?width=420" alt="EC11 旋轉編碼器 照片" loading="lazy" onerror="this.parentNode.classList.add('err')"><span class="nf">照片需在網址版<br>（GitHub Pages）顯示</span></div><div class="tx"><b>EC11 旋轉編碼器</b><small>曉夜喧：日月旋鈕的核心</small><div class="cr">照片為同類旋轉編碼器 · SparkFun Electronics · CC BY 2.0<br><a href="https://commons.wikimedia.org/wiki/File:SparkFun_rotary-encoder_15659597894_o.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div>
+    <div class="kicker">二、器材長這樣</div>
+    <h2 style="margin-bottom:14px">六樣器材，沒有任何道具</h2>
+    <div class="parts six" style="grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px">
+      <div class="pt"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Webcam_(Logitech_c922).jpg?width=420" alt="USB 攝影機 照片" loading="lazy" onerror="this.parentNode.classList.add('err')"><span class="nf">照片需在網址版<br>（GitHub Pages）顯示</span></div><div class="tx"><b>USB 攝影機</b><small>看手：位置、速度、停留、畫圓</small><div class="cr">Zsinytwiki · CC0<br><a href="https://commons.wikimedia.org/wiki/File:Webcam_(Logitech_c922).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div>
+      <div class="pt"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Adafruit_MAX9814_AGC_Mic_Amp-2855.jpg?width=420" alt="MAX4466 麥克風模組 照片" loading="lazy" onerror="this.parentNode.classList.add('err')"><span class="nf">照片需在網址版<br>（GitHub Pages）顯示</span></div><div class="tx"><b>MAX4466 麥克風模組</b><small>聽聲音：拍手、吶喊掀起怒濤</small><div class="cr">照片為外觀相近的 MAX9814 · Raimond Spekking · CC BY-SA 4.0<br><a href="https://commons.wikimedia.org/wiki/File:Adafruit_MAX9814_AGC_Mic_Amp-2855.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div>
+      <div class="pt"><div class="ph"><svg viewBox="0 0 260 195" role="img" aria-label="VL53L0X 模組示意圖"><rect width="260" height="195" fill="#f3f1ec"/><rect x="55" y="28" width="150" height="120" rx="8" fill="#5b3f8c"/><circle cx="72" cy="45" r="6" fill="#f3f1ec"/><circle cx="188" cy="45" r="6" fill="#f3f1ec"/><rect x="108" y="58" width="44" height="26" rx="3" fill="#1b1b1f"/><circle cx="120" cy="71" r="5" fill="#3a3550"/><circle cx="140" cy="71" r="5" fill="#3a3550"/><g fill="#d8b45a"><circle cx="75" cy="132" r="5"/><circle cx="97" cy="132" r="5"/><circle cx="119" cy="132" r="5"/><circle cx="141" cy="132" r="5"/><circle cx="163" cy="132" r="5"/><circle cx="185" cy="132" r="5"/></g><g font-size="8" fill="#fff" text-anchor="middle" font-family="sans-serif"><text x="75" y="120">VIN</text><text x="97" y="120">GND</text><text x="119" y="120">SCL</text><text x="141" y="120">SDA</text><text x="163" y="120">GP1</text><text x="185" y="120">XSH</text></g><text x="130" y="178" font-size="12" fill="#6b6b6b" text-anchor="middle" font-family="sans-serif">示意圖</text></svg></div><div class="tx"><b>VL53L0X 雷射測距</b><small>偵測觀眾站定、離開</small><div class="cr">找不到開放授權照片，此為示意圖</div></div></div>
+      <div class="pt"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Arduino_Uno_-_R3.jpg?width=420" alt="Arduino Uno 照片" loading="lazy" onerror="this.parentNode.classList.add('err')"><span class="nf">照片需在網址版<br>（GitHub Pages）顯示</span></div><div class="tx"><b>Arduino Uno</b><small>讀取測距與麥克風，USB 傳給電腦</small><div class="cr">SparkFun Electronics · CC BY 2.0<br><a href="https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div>
+      <div class="pt"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/InFocus_IN34.jpg?width=420" alt="投影機 照片" loading="lazy" onerror="this.parentNode.classList.add('err')"><span class="nf">照片需在網址版<br>（GitHub Pages）顯示</span></div><div class="tx"><b>投影機</b><small>投出整幅詩境</small><div class="cr">Dave Pape · Public domain<br><a href="https://commons.wikimedia.org/wiki/File:InFocus_IN34.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div>
+      <div class="pt"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logitech-usb-speakers.jpg?width=420" alt="喇叭 照片" loading="lazy" onerror="this.parentNode.classList.add('err')"><span class="nf">照片需在網址版<br>（GitHub Pages）顯示</span></div><div class="tx"><b>喇叭</b><small>海浪、鐘聲、琴音</small><div class="cr">Evan-Amos · Public domain<br><a href="https://commons.wikimedia.org/wiki/File:Logitech-usb-speakers.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div>
     </div>
   </div>
 </section>
 
-<section class="slide" aria-label="3D 列印 曉夜旋鈕">
-  <div class="wrap knobs">
-    <iframe src="knob.html" title="曉夜旋鈕 3D 模型" loading="lazy"></iframe>
-    <div>
-      <div class="kicker">實體零件設計</div>
-      <h2>曉夜旋鈕</h2>
-      <p class="lead" style="margin-bottom:14px">左邊是可以轉的 3D 模型：拖空白處看各個角度，拖旋鈕帽切換時段。網頁版的「曉夜喧」用的就是這顆旋鈕。</p>
-      <ul>
-        <li><b>三段式</b>：每轉 120° 換一個時段，曉、晝、夜</li>
-        <li><b>底座</b>：刻度環加上海浪紋，色環從霞橘漸變到夜藍</li>
-        <li><b>旋鈕帽</b>：側面滾花好握，中央徽章顯示日出、太陽、月亮</li>
-        <li><b>內部</b>：EC11 旋轉編碼器，旋鈕帽內孔套在編碼器的轉軸上</li>
-        <li><b>製作</b>：底座與旋鈕帽分開 3D 列印，色環可用彩色貼紙或手繪</li>
-      </ul>
-    </div>
-  </div>
-</section>
+
 
 <section class="slide" aria-label="系統架構">
   <div class="wrap">
-    <div class="kicker">二、系統架構</div>
+    <div class="kicker">三、系統架構</div>
     <h2>網頁就是展場程式</h2>
     <div class="flow">
-      <div><h3>感測輸入</h3><ul><li>VL53L0X 測距</li><li>HC-SR04 ×2</li><li>MPR121 觸控</li><li>磁簧開關、MPU-6050</li><li>MAX4466、EC11</li></ul></div>
-      <div><h3>控制器</h3><ul><li>Arduino Uno</li><li>每秒回傳約 30 筆感測值</li><li>控制燈條與震動馬達</li></ul></div>
-      <div><h3>網頁</h3><ul><li>Chrome 的 Web Serial 讀取 USB</li><li>感測值取代滑鼠</li><li>六步驟流程不用改</li></ul></div>
-      <div><h3>輸出</h3><ul><li>投影機 ×1</li><li>喇叭（含低音）</li><li>WS2812B 燈條</li><li>震動馬達</li></ul></div>
+      <div><h3>感測</h3><ul><li>USB 攝影機：看手</li><li>MAX4466 麥克風：聽聲音</li><li>VL53L0X：偵測有人</li></ul></div>
+      <div><h3>收集</h3><ul><li>攝影機直接接電腦</li><li>Arduino Uno 讀麥克風與測距</li><li>USB 傳給電腦</li></ul></div>
+      <div><h3>網頁</h3><ul><li>MediaPipe 在瀏覽器裡追蹤手</li><li>Web Serial 讀 Arduino</li><li>手的位置取代滑鼠，六步驟不用改</li></ul></div>
+      <div><h3>輸出</h3><ul><li>投影機 ×1</li><li>喇叭 ×1</li></ul></div>
     </div>
     <div class="site">
-      <div><b>投影幕</b>投出整幅詩境；兩顆超音波藏在幕前左右兩側</div>
-      <div><b>互動台座</b>4 個花苞、燈籠底座、時間旋鈕、麥克風；Arduino 收在台座裡</div>
-      <div><b>站位區</b>地面貼腳印，測距感測器對準站位；燈條沿台座邊緣</div>
+      <div><b>投影幕</b>投出整幅詩境，觀眾直接對著畫面揮手</div>
+      <div><b>攝影機與麥克風</b>架在投影幕下方，朝向觀眾；不需要台座和道具</div>
+      <div><b>站位區</b>地面貼腳印，測距感測器對準站位</div>
     </div>
   </div>
 </section>
