@@ -412,44 +412,45 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
   </div>
 </section>
 
-<section class="slide" aria-label="零件清單與預算">
+
+
+
+
+<style>
+.rf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:16px}
+.rf div{border-radius:12px;padding:14px 18px}
+.rf .a{background:#2a2420}.rf .b{background:#1f2a30}
+.rf h3{font-size:19px;margin-bottom:6px}.rf .a h3{color:var(--coral)}.rf .b h3{color:var(--sea)}
+.rf p{margin:0;font-size:15px;line-height:1.7;color:#d9d4ca}
+.clash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.clash div{background:var(--bg2);border-radius:12px;padding:12px 16px}
+.clash b{display:block;font-family:"Noto Serif TC",serif;font-size:17px;margin-bottom:4px}
+.clash small{display:block;color:var(--mute);font-size:14px;line-height:1.65}
+.learn{margin-top:16px;font-family:"Noto Serif TC",serif;font-size:clamp(18px,1.7vw,22px);line-height:1.6;border-left:0;background:linear-gradient(90deg,rgba(233,120,90,.16),rgba(106,166,198,.16));border-radius:12px;padding:14px 20px}
+@media(max-width:820px){.rf,.clash{grid-template-columns:1fr}}
+</style>
+<section class="slide divs" aria-label="第四部分 合作心得">
   <div class="wrap">
-    <div class="kicker">三、零件清單</div>
-    <h2 style="margin-bottom:14px">約 NT$ 2,000～3,000</h2>
-    <table class="tbl">
-      <thead><tr><th>零件</th><th>數量</th><th>用途</th><th class="num">參考價格</th></tr></thead>
-      <tbody>
-        <tr><td>Arduino Uno（相容板）</td><td>1</td><td>讀取所有感測器、控制燈條</td><td class="num">NT$ 300–700</td></tr>
-        <tr><td>VL53L0X 雷射測距</td><td>1</td><td>偵測有人站定、離開</td><td class="num">NT$ 150–250</td></tr>
-        <tr><td>HC-SR04 超音波</td><td>2</td><td>偵測左右揮手</td><td class="num">NT$ 60–120</td></tr>
-        <tr><td>MPR121 電容觸控</td><td>1</td><td>4 個花苞觸控</td><td class="num">NT$ 150–300</td></tr>
-        <tr><td>磁簧開關＋釹磁鐵</td><td>1 組</td><td>偵測拿起燈籠</td><td class="num">NT$ 30–60</td></tr>
-        <tr><td>MPU-6050 六軸</td><td>1</td><td>燈籠傾斜控制光</td><td class="num">NT$ 100–150</td></tr>
-        <tr><td>震動馬達＋2N2222</td><td>1 組</td><td>找到佛像時震動</td><td class="num">NT$ 30–60</td></tr>
-        <tr><td>MAX4466 麥克風</td><td>1</td><td>偵測拍手、吶喊</td><td class="num">NT$ 100–150</td></tr>
-        <tr><td>EC11 旋轉編碼器</td><td>1</td><td>曉夜旋鈕</td><td class="num">NT$ 30–80</td></tr>
-        <tr><td>WS2812B 燈條＋5V 電源</td><td>1 公尺</td><td>花苞燈珠、氛圍燈</td><td class="num">NT$ 300–500</td></tr>
-        <tr><td>銅箔、杜邦線、麵包板、PLA</td><td>1 批</td><td>電極、接線、3D 列印外殼</td><td class="num">NT$ 200–300</td></tr>
-      </tbody>
-    </table>
-    <p class="lead" style="font-size:13px;margin-top:10px">價格為一般電子材料行行情估計，實際以購買為準。投影機、喇叭、電腦、3D 列印機使用學校設備。</p>
+    <div class="big">肆</div>
+    <h2>合作心得：電機 × 文創</h2>
+    <p class="lead">一首詩，兩種看世界的方式。今天我們在討論裡不斷碰撞，最後找到一個彼此都能接受的答案。</p>
   </div>
 </section>
 
-<section class="slide" aria-label="實作步驟">
+<section class="slide" aria-label="思想碰撞">
   <div class="wrap">
-    <div class="kicker">四、實作步驟</div>
-    <h2>從網頁到展場，八個階段</h2>
-    <div class="steps8">
-      <div><b>網頁互動定稿</b><small>六步驟流程、音效、畫面（已完成）</small><div class="who2">電機＋文創</div></div>
-      <div><b>單顆感測器測試</b><small>每個零件單獨接 Arduino，用序列埠看數值、訂門檻</small><div class="who2">電機</div></div>
-      <div><b>網頁接上 Arduino</b><small>加入 Web Serial，感測值取代滑鼠；保留滑鼠當備案</small><div class="who2">電機</div></div>
-      <div><b>3D 列印外殼</b><small>花苞、燈籠、日月旋鈕、台座；花苞貼銅箔、裝燈珠</small><div class="who2">文創＋電機</div></div>
-      <div><b>正式插畫與聲音</b><small>分層插畫、區域遮罩、海浪錄音、古典吟誦</small><div class="who2">文創</div></div>
-      <div><b>整合組裝</b><small>零件裝進台座，整理走線，燈條沿邊黏貼</small><div class="who2">電機</div></div>
-      <div><b>現場校正</b><small>依投影光線、距離、環境噪音調整門檻</small><div class="who2">全組</div></div>
-      <div><b>試玩與記錄</b><small>請同學試玩修正難度，全程拍照錄影</small><div class="who2">全組</div></div>
+    <div class="kicker">思想碰撞</div>
+    <h2 style="margin-bottom:14px">一個想「意境」，一個想「訊號」</h2>
+    <div class="rf">
+      <div class="a"><h3>文創系從畫面出發</h3><p>先讀懂詩的意境，把「霞蒸」「草色喧」「怒濤」畫成一幅幅黑白到彩色的插畫，再想像觀眾怎麼走進這首詩。</p></div>
+      <div class="b"><h3>電機系從可行性出發</h3><p>先問每個動作要用什麼感測器偵測、會不會誤判、預算夠不夠、一台投影機能不能做完。</p></div>
     </div>
+    <div class="clash">
+      <div><b>想要的很多，偵測得到的有限</b><small>原本的規劃用了六種感測器。我們一個一個檢查，發現有的手勢感測器只能偵測十幾公分，站在投影幕前根本感應不到，只好重新選零件。</small></div>
+      <div><b>「揮手」還是「聽」？</b><small>「惟聽怒濤」原本設計成揮手掀浪。討論時我們發現詩裡寫的是「聽」，於是提出用麥克風：觀眾拍手、吶喊，浪就變大。</small></div>
+      <div><b>從亂畫一通，到一步一句詩</b><small>第一版網頁到處都能塗色，玩起來沒有方向。我們把它改成一句詩只做一個動作，觀眾跟著詩一步步完成，互動才有了脈絡。</small></div>
+    </div>
+    <div class="learn">我們學到：互動設計不是把感測器堆上去，而是先讀懂這首詩，再讓每一個動作都說得出意義。文創給了我們「為什麼」，電機幫忙回答「做不做得到」。</div>
   </div>
 </section>
 
