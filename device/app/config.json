@@ -1,0 +1,35 @@
+{
+  "_說明": "所有座標都是 0~1 的比例（x 由左到右，y 由上到下），換插畫後只要改這裡",
+
+  "window": { "fullscreen": true, "width": 1920, "height": 1080, "fps": 30 },
+  "engine_size": [960, 720],
+
+  "serial": { "port": "auto", "baud": 115200 },
+  "camera": { "index": 0, "mirror": true,
+              "map_x": [0.15, 0.85], "map_y": [0.10, 0.90] },
+
+  "presence": { "enter_mm": 1500, "enter_hold_s": 2.0, "leave_timeout_s": 10.0 },
+
+  "encoder": { "counts_per_cycle": 80 },
+
+  "thresholds": {
+    "sky_done": 0.60, "grass_done": 0.60, "sea_done": 0.60, "cave_cover_done": 0.40,
+    "sky_min_speed": 0.45, "touch_hold_s": 0.3, "buddha_radius": 0.07
+  },
+
+  "buddhas": [[0.219, 0.535], [0.297, 0.545], [0.570, 0.268]],
+
+  "electrode_seeds": [[0.08, 0.82], [0.15, 0.66], [0.05, 0.55],
+                      [0.20, 0.15], [0.36, 0.08], [0.76, 0.36]],
+
+  "poem": ["洞口霞蒸草色喧", "此中佳景勝桃源", "仙蹤未卜棲何處", "惟聽怒濤曉夜喧"],
+
+  "hints": {
+    "idle": "請站上腳印，喚醒仙洞",
+    "sky": "洞口霞蒸 ── 在天空揮揮手，拂開晨霞",
+    "grass": "草色喧 ── 長按台座上的草木，讓它甦醒",
+    "cave": "仙蹤未卜棲何處 ── 移動手掌照亮洞穴，尋找仙蹤",
+    "sea": "惟聽怒濤 ── 在海面上反覆揮手，掀起浪濤",
+    "done": "轉動旋鈕，看曉夜流轉"
+  }
+}
