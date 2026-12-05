@@ -147,6 +147,7 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
 .sim{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,2.5vw,36px);align-items:start}
 .stage{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);touch-action:none;cursor:crosshair;background:#000}
 .stage canvas{display:block;width:100%;height:auto}
+.stage:fullscreen{display:flex;align-items:center;justify-content:center;border-radius:0}.stage:fullscreen canvas{width:auto;height:100%;max-width:100%;object-fit:contain}.stage:fullscreen .msg{font-size:22px;bottom:28px}
 .stage .msg{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(16,19,21,.82);border-radius:999px;padding:8px 18px;font-size:15px;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .stage .vp{position:absolute;top:4%;right:3%;display:flex;flex-direction:row-reverse;gap:8px;background:rgba(241,236,226,.9);color:#1d2023;border-radius:10px;padding:12px 10px;font-family:"Noto Serif TC",serif;font-size:clamp(13px,1.6vw,22px);opacity:0;transition:opacity 1s;pointer-events:none}
 .stage .vp span{writing-mode:vertical-rl;letter-spacing:.1em;opacity:0;transition:opacity 1.2s}
@@ -173,13 +174,14 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
       <div class="stage" id="stage">
         <canvas id="cv" width="800" height="520" aria-label="仙洞聽濤互動畫面"></canvas>
         <div class="vp" id="vp"><span>洞口霞蒸草色喧</span><span>此中佳景勝桃源</span><span>仙蹤未卜棲何處</span><span>惟聽怒濤曉夜喧</span></div>
-        <div class="msg" id="msg">按「站上腳印」開始</div>
+        <div class="msg" id="msg">點一下畫面，進入仙洞</div>
       </div>
       <div class="panel">
         <div class="btns">
-          <button class="btn" id="bStand">站上腳印</button>
+          <button class="btn" id="bStand">進入仙洞</button>
           <button class="btn" id="bReset">重來</button>
           <button class="btn" id="bSound" aria-pressed="true">聲音：開</button>
+          <button class="btn" id="bFull">全螢幕展示</button>
         </div>
         <div id="meters"></div>
         <div class="knob">
@@ -192,7 +194,7 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
           <b>草木</b>　在左側草木上按住不放<br>
           <b>洞穴</b>　移進洞裡當燈，找到三尊佛像<br>
           <b>海面</b>　在右下海面反覆快速揮動<br>
-          實品中，這些動作分別由攝影機、觸控草木、旋鈕和測距感測器偵測。
+          平板、手機的觸控也可以玩。按「全螢幕展示」可以投影給大家看；30 秒沒有操作會自動回到黑白。
         </div>
       </div>
     </div>
@@ -211,20 +213,20 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
 .site b{display:block;font-family:"Noto Serif TC",serif;font-size:18px;margin-bottom:4px}
 @media(max-width:820px){.flow,.site{grid-template-columns:1fr}.flow>div:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-27px;transform:none}}
 </style>
-<section class="slide" aria-label="系統架構">
+<section class="slide" aria-label="互動邏輯">
   <div class="wrap">
-    <div class="kicker">四、系統架構</div>
-    <h2>一台投影機，就能完成八個步驟</h2>
+    <div class="kicker">四、互動邏輯</div>
+    <h2>輸入、判斷、回饋、體驗</h2>
     <div class="flow">
-      <div><h3>感測輸入</h3><ul><li>ToF 測距 VL53L0X</li><li>電容觸控 MPR121</li><li>旋轉編碼器 EC11</li><li>USB 攝影機</li></ul></div>
-      <div><h3>控制</h3><ul><li>Arduino Uno</li><li>讀取三種感測器</li><li>USB 傳給電腦</li></ul></div>
-      <div><h3>運算</h3><ul><li>電腦端互動程式</li><li>MediaPipe 手部追蹤</li><li>八步驟狀態機</li></ul></div>
-      <div><h3>回饋</h3><ul><li>投影機 ×1</li><li>喇叭 ×1</li></ul></div>
+      <div><h3>輸入</h3><ul><li>滑鼠移動、按住</li><li>手指觸控</li><li>曉夜轉盤</li></ul></div>
+      <div><h3>判斷</h3><ul><li>手在哪一區</li><li>揮動速度</li><li>按住時間</li><li>是否靠近佛像</li></ul></div>
+      <div><h3>回饋</h3><ul><li>該區逐步上色</li><li>洞穴光照、海面波光</li><li>風聲、浪聲、鐘聲</li></ul></div>
+      <div><h3>體驗</h3><ul><li>四區完成，詩句浮現</li><li>無人操作，回到黑白</li></ul></div>
     </div>
     <div class="site">
-      <div><b>投影幕</b>投出整幅詩境插畫；攝影機架在上方，朝向觀眾</div>
-      <div><b>互動台座</b>3D 列印草木（內貼銅箔）與時間旋鈕，Arduino 收在台座裡</div>
-      <div><b>站位區</b>地面貼腳印，測距感測器判斷有人站定或離開</div>
+      <div><b>同一個動作，不同意義</b>揮手在天空是拂霞，在海面是掀浪；手在哪裡，就作用在哪裡</div>
+      <div><b>距離越近、揮得越快</b>映射成霞光越亮、浪越高、濤聲越響</div>
+      <div><b>直接打開就能玩</b>電腦、平板、手機都能用，不需要安裝，投影即可展示</div>
     </div>
   </div>
 </section>
@@ -239,22 +241,22 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
 .ok h3{color:var(--leaf)}.nx h3{color:var(--sea)}
 @media(max-width:820px){.cols{grid-template-columns:1fr}}
 </style>
-<section class="slide" aria-label="實作進度">
+<section class="slide" aria-label="成果與下一步">
   <div class="wrap">
-    <div class="kicker">五、實作進度</div>
-    <h2>原型已經可以跑，下一步換上實體</h2>
+    <div class="kicker">五、成果與下一步</div>
+    <h2>打開網址，就能走進仙洞</h2>
     <div class="cols">
       <div class="ok"><h3>已完成</h3><ol>
         <li>詩的詮釋與八步驟互動流程<small>文創組：插畫、動畫、互動規劃</small></li>
-        <li>Arduino 感測程式與接線圖<small>ToF、觸控、旋鈕，每秒回傳約 30 次</small></li>
-        <li>電腦端互動程式<small>沒接硬體時可用鍵盤滑鼠模擬，從第一步玩到解鎖</small></li>
-        <li>這份互動式簡報與網頁試玩</li>
+        <li>網頁互動版<small>霞、草、洞、濤四區上色，曉夜轉盤，詩句解鎖</small></li>
+        <li>聲音回饋<small>風聲、浪聲、鐘聲、解鎖鈴聲</small></li>
+        <li>上線網址<small>joeynon.github.io/xiandong-tingtao</small></li>
       </ol></div>
-      <div class="nx"><h3>下一步</h3><ol>
-        <li>正式分層插畫<small>線稿、上色版，加上天空、草木、洞穴、海浪四張遮罩</small></li>
-        <li>3D 列印草木、旋鈕與台座<small>葉面貼銅箔當觸控電極</small></li>
-        <li>接上感測器實測<small>確認距離、觸控靈敏度與手勢範圍</small></li>
-        <li>現場投影校正與試玩<small>依光線、距離調整門檻，全程拍照記錄</small></li>
+      <div class="nx"><h3>可以再加強</h3><ol>
+        <li>正式分層插畫<small>讓上色邊界貼合畫面中的天空、草木、洞穴與海浪</small></li>
+        <li>真實聲音<small>錄製海浪聲與古典吟誦，解鎖時播放</small></li>
+        <li>更多細節動畫<small>例如黑鳶飛過、霧氣飄動、燈火搖曳</small></li>
+        <li>試玩回饋<small>請同學試玩，調整難度與提示文字</small></li>
       </ol></div>
     </div>
   </div>
@@ -284,14 +286,14 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
 <script>
 {
 const STEPS=[
- {t:"黑白詩境",s:"等待被喚醒的仙洞",q:"洞口霞蒸草色喧（尚未著色）",a:"觀眾走進體驗區，站上地面腳印",d:"ToF 測距感測器 VL53L0X，偵測站定 2 秒",f:"黑白詩境亮起，微弱海浪聲淡入",c:"畫面還沒著色，等著觀眾親手補完"},
- {t:"拂手生霞",s:"揮手染上晨光",q:"洞口霞蒸",a:"在天空前左右揮手",d:"攝影機＋MediaPipe，追蹤手掌位置與速度",f:"霞光從揮手處向外暈染，伴隨柔和風聲",c:"把「霞蒸」變成親手拂開的晨霞"},
- {t:"觸木生春",s:"草木甦醒",q:"草色喧",a:"長按台座上的 3D 列印草木",d:"MPR121 電容觸控，葉面貼銅箔當電極",f:"綠意從觸碰處擴散，越按越大；草葉窸窣、蟲鳴",c:"以觸碰呼應「草色喧」：顏色熱鬧得像在喧嘩"},
- {t:"尋仙探洞",s:"循光入洞",q:"此中佳景勝桃源　仙蹤未卜棲何處",a:"移動手掌，照亮洞穴",d:"攝影機追蹤掌心，當作一盞燈",f:"手到之處洞穴亮起；照到佛像時響起鐘聲",c:"仙蹤難覓，只能循著光一步步探入洞中"},
- {t:"掌間起濤",s:"揮手掀浪",q:"惟聽怒濤",a:"在海面前反覆揮手",d:"攝影機計算揮手的頻率與幅度",f:"揮得越快浪越高，海水轉藍，濤聲轉為澎湃",c:"用身體的力道，掀起詩中的怒濤"},
- {t:"曉夜流轉",s:"旋轉時光",q:"曉夜喧",a:"轉動台座上的旋鈕",d:"EC11 旋轉編碼器",f:"光色從清晨暖橘、白晝到夜晚靛藍連續變化",c:"不論清晨或深夜，濤聲從未停歇"},
- {t:"詩境解鎖",s:"全景完成",q:"全詩",a:"完成霞、草、洞、濤四項互動",d:"程式累計各區完成度，不需額外感測器",f:"全景上色，詩句逐句浮現，播放吟誦",c:"把自己的動作和整首詩連結起來"},
- {t:"回歸黑白",s:"等待下一位",q:"人去洞靜，濤聲依舊",a:"觀眾離開體驗區",d:"ToF 偵測無人超過 10 秒",f:"色彩慢慢退去，回到黑白詩境",c:"仙蹤難尋，形成循環的展示節奏"}];
+ {t:"黑白詩境",s:"等待被喚醒的仙洞",q:"洞口霞蒸草色喧（尚未著色）",a:"觀眾來到畫面前，點「進入仙洞」",d:"按鈕，或直接點一下畫面",f:"黑白詩境亮起，微弱海浪聲淡入",c:"畫面還沒著色，等著觀眾親手補完"},
+ {t:"拂手生霞",s:"揮手染上晨光",q:"洞口霞蒸",a:"在天空左右快速揮動",d:"偵測游標或手指在天空區的移動速度",f:"霞光從揮動處向外暈染，伴隨柔和風聲",c:"把「霞蒸」變成親手拂開的晨霞"},
+ {t:"觸木生春",s:"草木甦醒",q:"草色喧",a:"在草木上按住不放",d:"偵測在草木區按住的時間",f:"綠意從按住處擴散，按得越久長得越大",c:"以觸碰呼應「草色喧」：顏色熱鬧得像在喧嘩"},
+ {t:"尋仙探洞",s:"循光入洞",q:"此中佳景勝桃源　仙蹤未卜棲何處",a:"移動游標或手指，照亮洞穴",d:"游標位置就是光源，靠近佛像時觸發",f:"手到之處洞穴亮起；找到佛像時響起鐘聲",c:"仙蹤難覓，只能循著光一步步探入洞中"},
+ {t:"掌間起濤",s:"揮手掀浪",q:"惟聽怒濤",a:"在海面上反覆快速揮動",d:"計算在海面區揮動的速度",f:"揮得越快浪越大，海水轉藍，濤聲轉為澎湃",c:"用身體的力道，掀起詩中的怒濤"},
+ {t:"曉夜流轉",s:"旋轉時光",q:"曉夜喧",a:"拖曳曉夜轉盤",d:"滑桿數值對應畫面光色",f:"光色從清晨暖橘、白晝到夜晚靛藍連續變化",c:"不論清晨或深夜，濤聲從未停歇"},
+ {t:"詩境解鎖",s:"全景完成",q:"全詩",a:"完成霞、草、洞、濤四項互動",d:"程式累計各區上色比例",f:"全景上色，鈴聲響起，詩句逐句浮現",c:"把自己的動作和整首詩連結起來"},
+ {t:"回歸黑白",s:"等待下一位",q:"人去洞靜，濤聲依舊",a:"按「離開」，或 30 秒沒有操作",d:"倒數 10 秒後自動重置",f:"色彩慢慢退去，回到黑白詩境",c:"仙蹤難尋，形成循環的展示節奏"}];
 const n2=i=>String(i+1).padStart(2,"0");
 document.getElementById("steps").outerHTML=STEPS.map((s,i)=>`
 <section class="slide" aria-label="步驟 ${n2(i)} ${s.t}" id="step${i+1}">
@@ -304,7 +306,7 @@ document.getElementById("steps").outerHTML=STEPS.map((s,i)=>`
    <div class="quote">${s.q}</div>
    <dl class="rows">
     <div><dt>互動行為</dt><dd>${s.a}</dd></div>
-    <div><dt>感測方式</dt><dd>${s.d}</dd></div>
+    <div><dt>網頁判斷</dt><dd>${s.d}</dd></div>
     <div><dt>系統回饋</dt><dd>${s.f}</dd></div>
     <div><dt>想傳達的</dt><dd>${s.c}</dd></div>
    </dl>
@@ -347,7 +349,7 @@ document.getElementById("meters").innerHTML=KEYS.map(k=>`<div class="meter"><spa
 
 const S={present:false,wake:0,found:[0,0,0],unlock:0,energy:0,hand:null,speed:0,down:false,hold:0,fading:false,done:{}};
 const msg=document.getElementById("msg"),vp=document.getElementById("vp"),dial=document.getElementById("dial");
-const HINT={sky:"洞口霞蒸：在天空快速左右移動，拂開晨霞",grass:"草色喧：在左側草木上按住不放",cave:"仙蹤未卜：移進洞裡照亮，找到三尊佛像",sea:"惟聽怒濤：在右下海面反覆快速揮動"};
+const HINT={sky:"洞口霞蒸：在天空快速左右揮動，拂開晨霞",grass:"草色喧：在左側草木上按住不放",cave:"仙蹤未卜：移進洞裡照亮，找到三尊佛像",sea:"惟聽怒濤：在右下海面反覆快速揮動"};
 
 function stamp(x,y,r,a){const g=mctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(1,"rgba(255,255,255,0)");mctx.fillStyle=g;mctx.fillRect(x-r,y-r,r*2,r*2)}
 function regionAt(x,y){for(const[u,v]of BUD)if(Math.hypot(x-u,y-v)<40)return"cave";for(const k of["sky","sea","cave","grass"])if(ctx.isPointInPath(R[k].p,x,y))return k;return null}
@@ -365,13 +367,15 @@ const setG=(g,v)=>{if(g&&AC)g.gain.setTargetAtTime(soundOn?v:0,AC.currentTime,.1
 const stage=document.getElementById("stage");
 let last=null;
 function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
-stage.addEventListener("pointermove",e=>{const p=pos(e),now=performance.now();if(last){const dt=Math.max(8,now-last.t);const v=Math.hypot(p[0]-last.p[0],p[1]-last.p[1])/dt;S.speed+=(v-S.speed)*.35}last={p,t:now};S.hand=p});
+let lastInput=performance.now();
+stage.addEventListener("pointermove",e=>{lastInput=performance.now();const p=pos(e),now=performance.now();if(last){const dt=Math.max(8,now-last.t);const v=Math.hypot(p[0]-last.p[0],p[1]-last.p[1])/dt;S.speed+=(v-S.speed)*.35}last={p,t:now};S.hand=p});
 stage.addEventListener("pointerleave",()=>{S.hand=null;S.down=false;last=null});
-stage.addEventListener("pointerdown",e=>{stage.setPointerCapture(e.pointerId);S.down=true;S.hold=0;S.hand=pos(e);if(!S.present)stand()});
+stage.addEventListener("pointerdown",e=>{lastInput=performance.now();stage.setPointerCapture(e.pointerId);S.down=true;S.hold=0;S.hand=pos(e);if(!S.present)stand()});
 stage.addEventListener("pointerup",()=>{S.down=false;S.hold=0});
 const bStand=document.getElementById("bStand");
-function stand(){initAudio();if(AC&&AC.state==="suspended")AC.resume();S.present=!S.present;S.fading=!S.present;bStand.classList.toggle("on",S.present);bStand.textContent=S.present?"離開（10 秒後回到黑白）":"站上腳印";if(!S.present)S.leaveAt=performance.now()}
+function stand(){initAudio();if(AC&&AC.state==="suspended")AC.resume();S.present=!S.present;S.fading=!S.present;bStand.classList.toggle("on",S.present);bStand.textContent=S.present?"離開（10 秒後回到黑白）":"進入仙洞";if(!S.present)S.leaveAt=performance.now()}
 bStand.onclick=stand;
+document.getElementById("bFull").onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen();if(p&&p.catch)p.catch(()=>{msg.textContent="這個瀏覽器不允許全螢幕"})}catch(e){msg.textContent="這個瀏覽器不允許全螢幕"}};
 document.getElementById("bReset").onclick=()=>{mctx.clearRect(0,0,W,H);S.found=[0,0,0];S.unlock=0;S.energy=0;S.done={};KEYS.forEach(k=>R[k].cov=0);vp.style.opacity=0;[...vp.children].forEach(s=>s.style.opacity=0)};
 const bSound=document.getElementById("bSound");
 bSound.onclick=()=>{soundOn=!soundOn;bSound.textContent=soundOn?"聲音：開":"聲音：關";bSound.setAttribute("aria-pressed",soundOn)};
@@ -379,6 +383,7 @@ bSound.onclick=()=>{soundOn=!soundOn;bSound.textContent=soundOn?"聲音：開":"
 let lastCov=0,lastT=performance.now(),unlockT=0;
 function frame(now){
  const dt=Math.min(.1,(now-lastT)/1000);lastT=now;
+ if(S.present&&now-lastInput>30000)stand();
  const active=S.present||(S.fading&&now-S.leaveAt<10000);
  if(S.fading&&now-S.leaveAt>=10000){mctx.globalCompositeOperation="destination-out";mctx.fillStyle="rgba(0,0,0,.035)";mctx.fillRect(0,0,W,H);mctx.globalCompositeOperation="source-over";S.unlock=Math.max(0,S.unlock-dt/2.5);S.found=[0,0,0];S.done={};if(S.unlock===0){vp.style.opacity=0;[...vp.children].forEach(s=>s.style.opacity=0)}}
  S.wake+=((active?1:0)-S.wake)*Math.min(1,dt*1.5);
@@ -394,7 +399,7 @@ function frame(now){
   for(const k of KEYS){let s=0;for(const i of R[k].pts)s+=d[i];R[k].cov=s/(255*R[k].pts.length);const v=Math.min(1,R[k].cov/R[k].need);document.getElementById("m_"+k).style.width=v*100+"%";document.getElementById("v_"+k).textContent=Math.round(v*100)+"%";S.done[k]=k==="cave"?(R[k].cov>=R[k].need&&S.found.every(Boolean)):R[k].cov>=R[k].need}
   const nb=S.found.reduce((a,b)=>a+b,0);document.getElementById("m_bud").style.width=nb/3*100+"%";document.getElementById("v_bud").textContent=nb+"/3";
   if(S.present&&S.unlock===0&&KEYS.every(k=>S.done[k])){S.unlock=.001;unlockT=now;chime()}
-  msg.textContent=!S.present?(S.fading&&now-S.leaveAt<10000?`觀眾離開… ${Math.ceil((10000-(now-S.leaveAt))/1000)} 秒後回到黑白`:"按「站上腳印」開始"):S.unlock>0?"詩境解鎖：轉動曉夜旋鈕看看":HINT[KEYS.find(k=>!S.done[k])]}
+  msg.textContent=!S.present?(S.fading&&now-S.leaveAt<10000?`觀眾離開… ${Math.ceil((10000-(now-S.leaveAt))/1000)} 秒後回到黑白`:"點一下畫面，進入仙洞"):S.unlock>0?"詩境解鎖：轉動曉夜旋鈕看看":HINT[KEYS.find(k=>!S.done[k])]}
  if(S.unlock>0&&S.present){S.unlock=Math.min(1,S.unlock+dt/2.5);vp.style.opacity=1;[...vp.children].forEach((s,i)=>{if(now-unlockT>1500+i*1600)s.style.opacity=1})}
  /* 畫面 */
  ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;

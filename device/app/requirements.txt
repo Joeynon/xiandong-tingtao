@@ -1,5 +1,0 @@
-numpy
-opencv-python
-pygame
-pyserial
-mediapipe==0.10.14
