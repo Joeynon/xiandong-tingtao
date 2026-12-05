@@ -6,6 +6,8 @@
 
 **線上版：https://joeynon.github.io/xiandong-tingtao/**
 
+**PPT 版：[xiandong-tingtao.pptx](xiandong-tingtao.pptx)**（22 頁，互動頁附開啟網頁的按鈕）
+
 點一下畫面進入仙洞，跟著畫面上方的提示，一步完成一句詩，共六步：
 
 1. **洞口霞蒸**：在天空來回揮動，拂出霞光
@@ -53,6 +55,7 @@
 | 檔案 | 說明 |
 |---|---|
 | `index.html` | 網頁簡報與互動體驗（HTML／CSS／JavaScript，Canvas 上色，Web Audio 聲音） |
+| `xiandong-tingtao.pptx` | PPT 版簡報（與網頁同內容） |
 | `knob.html` | 曉夜旋鈕 3D 模型（互動體驗第 6 步使用） |
 | `media/` | 八個步驟的動畫、黑白與全彩插畫 |
 
