@@ -67,7 +67,8 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
     <h1>仙洞聽濤</h1>
     <div class="sub">讓觀眾用雙手，把一首詩從黑白喚醒</div>
     <div class="poem">洞口霞蒸草色喧，此中佳景勝桃源。<br>仙蹤未卜棲何處，惟聽怒濤曉夜喧。</div>
-    <div class="who">組員　<b>張仲喆</b><b>林泰宇</b><b>蔡富權</b><b>黃詩婷</b><b>黃予妍</b><b>黃榆喬</b></div>
+    <div class="who">文創　<b>蔡富權</b></div>
+    <div class="who" style="margin-top:4px">電機　<b>黃詩婷</b><b>黃予妍</b><b>黃榆喬</b><b>江弘毅</b><b>張凱竣</b></div>
     <button class="go" data-go="sim">直接試玩 →</button>
   </div>
 </section>
@@ -155,6 +156,13 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);padding:0 18px;cursor:pointer}
 .btn.on{background:var(--coral);color:#1a1a1a;border-color:var(--coral);font-weight:700}
+.pc{display:grid;gap:8px;background:var(--bg2);border-radius:12px;padding:14px 16px}
+.pl{display:flex;align-items:center;gap:2px;font-family:"Noto Serif TC",serif;font-size:clamp(20px,1.9vw,26px);letter-spacing:.06em}
+.pl span{color:#4a5157;transition:color .5s,transform .5s;display:inline-block}
+.pl span.on{color:var(--ink);transform:translateY(-2px)}
+.pl .seal{margin-left:auto;font-style:normal;font-size:15px;width:30px;height:30px;display:grid;place-items:center;border:2px solid #b8462c;color:#b8462c;border-radius:4px;opacity:0;transform:scale(1.8) rotate(-12deg);transition:opacity .35s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.pl.done .seal{opacity:1;transform:scale(1) rotate(-6deg);background:#b8462c;color:#f1ece2}
+.timer{font-family:"Noto Serif TC",serif;color:var(--coral);font-size:17px;min-height:1.4em}
 .meter{display:grid;grid-template-columns:4.6em minmax(0,1fr) 3em;align-items:center;gap:10px;font-size:15px}
 .meter i{display:block;height:8px;border-radius:4px;background:#2c3237;overflow:hidden}
 .meter i b{display:block;height:100%;width:0;border-radius:4px;transition:width .3s}
@@ -190,11 +198,12 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
           <div class="lbl"><span>清晨</span><span>白晝</span><span>夜晚</span><span>清晨</span></div>
         </div>
         <div class="how">
-          <b>天空</b>　快速左右移動，拂出霞光<br>
-          <b>草木</b>　在左側草木上按住不放<br>
-          <b>洞穴</b>　移進洞裡當燈，找到三尊佛像<br>
-          <b>海面</b>　在右下海面反覆快速揮動<br>
-          平板、手機的觸控也可以玩。按「全螢幕展示」可以投影給大家看；30 秒沒有操作會自動回到黑白。
+          <b>天空</b>　快速揮動，拂出霞光；有黑鳶飛過時點牠一下<br>
+          <b>草木</b>　按住不放，花會一朵朵開出來<br>
+          <b>洞穴</b>　移進洞裡當燈，找出三尊佛像<br>
+          <b>海面</b>　用力來回揮，浪大到會拍岸<br>
+          <b>夜晚</b>　把轉盤拉到夜晚，看星星和螢火蟲<br>
+          畫到哪裡就彈到哪裡，越高的地方音越高。點亮四句詩就完成了。
         </div>
       </div>
     </div>
@@ -338,84 +347,161 @@ const mask=mk(),mctx=mask.getContext("2d"),tmp=mk(),tctx=tmp.getContext("2d");
 const bw=new Image(),col=new Image();bw.src="media/bw.jpg";col.src="media/color.jpg";
 const P=a=>{const p=new Path2D();a.forEach(([x,y],i)=>i?p.lineTo(x,y):p.moveTo(x,y));p.closePath();return p};
 const R={
- sky:{name:"天空",c:"#e9785a",p:P([[470,0],[800,0],[800,245],[620,250],[470,222],[455,120],[540,80],[560,20]]),need:.55},
- grass:{name:"草木",c:"#7fb069",p:P([[0,0],[470,0],[455,60],[300,95],[150,120],[85,190],[75,300],[110,330],[110,520],[0,520]]),need:.5},
- cave:{name:"洞穴",c:"#d4a373",p:P([[75,190],[130,150],[300,150],[330,100],[440,140],[460,230],[400,300],[360,420],[350,520],[110,520],[110,330],[75,300]]),need:.35},
- sea:{name:"海浪",c:"#6aa6c6",p:P([[470,255],[800,245],[800,520],[330,520],[350,450],[430,380],[470,330]]),need:.55}};
+ sky:{c:"#f08a5d",p:P([[470,0],[800,0],[800,245],[620,250],[470,222],[455,120],[540,80],[560,20]]),need:.55},
+ grass:{c:"#8fd16a",p:P([[0,0],[470,0],[455,60],[300,95],[150,120],[85,190],[75,300],[110,330],[110,520],[0,520]]),need:.5},
+ cave:{c:"#ffd27a",p:P([[75,190],[130,150],[300,150],[330,100],[440,140],[460,230],[400,300],[360,420],[350,520],[110,520],[110,330],[75,300]]),need:.35},
+ sea:{c:"#7cc4ea",p:P([[470,255],[800,245],[800,520],[330,520],[350,450],[430,380],[470,330]]),need:.55}};
 const BUD=[[118,262],[172,268],[340,122]];
 const KEYS=["sky","grass","cave","sea"];
 for(const k of KEYS){const pts=[];for(let y=5;y<H;y+=10)for(let x=5;x<W;x+=10)if(ctx.isPointInPath(R[k].p,x,y))pts.push((y*W+x)*4+3);R[k].pts=pts;R[k].cov=0}
-document.getElementById("meters").innerHTML=KEYS.map(k=>`<div class="meter"><span>${R[k].name}</span><i><b id="m_${k}" style="background:${R[k].c}"></b></i><span id="v_${k}">0%</span></div>`).join("")+`<div class="meter"><span>佛像</span><i><b id="m_bud" style="background:#f1ece2"></b></i><span id="v_bud">0/3</span></div>`;
 
-const S={present:false,wake:0,found:[0,0,0],unlock:0,energy:0,hand:null,speed:0,down:false,hold:0,fading:false,done:{}};
-const msg=document.getElementById("msg"),vp=document.getElementById("vp"),dial=document.getElementById("dial");
-const HINT={sky:"洞口霞蒸：在天空快速左右揮動，拂開晨霞",grass:"草色喧：在左側草木上按住不放",cave:"仙蹤未卜：移進洞裡照亮，找到三尊佛像",sea:"惟聽怒濤：在右下海面反覆快速揮動"};
+/* 詩句收集：完成越多，字越亮 */
+const LINES=[{t:"洞口霞蒸草色喧",seal:"霞"},{t:"此中佳景勝桃源",seal:"源"},{t:"仙蹤未卜棲何處",seal:"仙"},{t:"惟聽怒濤曉夜喧",seal:"濤"}];
+document.getElementById("meters").innerHTML=`<div class="pc">${LINES.map((l,i)=>`<div class="pl" id="pl${i}">${[...l.t].map(c=>`<span>${c}</span>`).join("")}<em class="seal">${l.seal}</em></div>`).join("")}</div><div class="timer" id="timer"></div>`;
+const lineDone=[0,0,0,0];
+
+const S={present:false,wake:0,found:[0,0,0],unlock:0,energy:0,hand:null,speed:0,down:false,hold:0,fading:false,done:{},shake:0,startT:0,doneT:0};
+const msg=document.getElementById("msg"),vp=document.getElementById("vp"),dial=document.getElementById("dial"),timer=document.getElementById("timer");
+const HINT={sky:"洞口霞蒸：在天空快速左右揮動，拂開晨霞",grass:"草色喧：在左側草木上按住不放，讓花開出來",cave:"仙蹤未卜：移進洞裡當燈，找出三尊佛像",sea:"惟聽怒濤：在右下海面用力來回揮，掀起怒濤"};
 
 function stamp(x,y,r,a){const g=mctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(1,"rgba(255,255,255,0)");mctx.fillStyle=g;mctx.fillRect(x-r,y-r,r*2,r*2)}
 function regionAt(x,y){for(const[u,v]of BUD)if(Math.hypot(x-u,y-v)<40)return"cave";for(const k of["sky","sea","cave","grass"])if(ctx.isPointInPath(R[k].p,x,y))return k;return null}
+const rnd=(a,b)=>a+Math.random()*(b-a);
 
-/* 聲音 */
-let AC=null,waveGain=null,windGain=null,soundOn=true;
-function initAudio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();const len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+/* ---------- 粒子 ---------- */
+const parts=[],blooms=[],flies=[];
+function emit(type,x,y,n,o={}){for(let i=0;i<n&&parts.length<700;i++){const a=rnd(0,Math.PI*2),sp=rnd(o.min||.3,o.max||2);parts.push({type,x,y,vx:Math.cos(a)*sp+(o.vx||0),vy:Math.sin(a)*sp+(o.vy||0),life:0,max:rnd(o.l0||.6,o.l1||1.4),size:rnd(o.s0||2,o.s1||5),rot:rnd(0,6),c:o.c})}}
+function toast(text,x,y,c="#fff"){parts.push({type:"text",text,x,y,vx:0,vy:-.6,life:0,max:1.6,size:26,c})}
+function drawParts(dt){
+ for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life+=dt;if(p.life>p.max){parts.splice(i,1);continue}
+  const k=1-p.life/p.max;p.x+=p.vx*60*dt;p.y+=p.vy*60*dt;
+  if(p.type==="ember"){p.vy-=.02;p.vx*=.98;ctx.globalCompositeOperation="lighter";ctx.fillStyle=`rgba(255,${150+Math.random()*80|0},90,${k*.8})`;ctx.beginPath();ctx.arc(p.x,p.y,p.size*k+.5,0,7);ctx.fill()}
+  else if(p.type==="spray"){p.vy+=.12;ctx.globalCompositeOperation="source-over";ctx.fillStyle=`rgba(255,255,255,${k*.9})`;ctx.beginPath();ctx.arc(p.x,p.y,p.size*(.5+k*.5),0,7);ctx.fill()}
+  else if(p.type==="petal"){p.vy+=.03;p.vx+=Math.sin(p.life*6+p.rot)*.05;p.rot+=.08;ctx.globalCompositeOperation="source-over";ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c||`rgba(240,130,150,${k})`;ctx.globalAlpha=k;ctx.beginPath();ctx.ellipse(0,0,p.size,p.size*.5,0,0,7);ctx.fill();ctx.restore();ctx.globalAlpha=1}
+  else if(p.type==="spark"){ctx.globalCompositeOperation="lighter";ctx.fillStyle=`rgba(255,215,120,${k})`;const s=p.size*k;ctx.fillRect(p.x-s/2,p.y-.5,s,1.5);ctx.fillRect(p.x-.5,p.y-s/2,1.5,s)}
+  else if(p.type==="ring"){ctx.globalCompositeOperation="lighter";ctx.strokeStyle=`rgba(255,210,120,${k})`;ctx.lineWidth=3*k;ctx.beginPath();ctx.arc(p.x,p.y,(1-k)*90+10,0,7);ctx.stroke()}
+  else if(p.type==="text"){ctx.globalCompositeOperation="source-over";ctx.globalAlpha=Math.min(1,k*2);ctx.font=`700 ${p.size}px "Noto Serif TC",serif`;ctx.textAlign="center";ctx.lineWidth=4;ctx.strokeStyle="rgba(20,20,20,.6)";ctx.strokeText(p.text,p.x,p.y);ctx.fillStyle=p.c;ctx.fillText(p.text,p.x,p.y);ctx.globalAlpha=1}
+ }
+ ctx.globalCompositeOperation="source-over"}
+function drawBloom(b,dt){b.g=Math.min(1,b.g+dt*1.6);const s=b.r*easeOut(b.g);ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot+Math.sin(performance.now()/900+b.x)*.08);
+ for(let i=0;i<5;i++){ctx.rotate(Math.PI*2/5);ctx.fillStyle=b.c;ctx.beginPath();ctx.ellipse(0,-s*.55,s*.32,s*.55,0,0,7);ctx.fill()}
+ ctx.fillStyle="#ffd34d";ctx.beginPath();ctx.arc(0,0,s*.25,0,7);ctx.fill();ctx.restore()}
+const easeOut=t=>1-Math.pow(1-t,3);
+
+/* 黑鳶 */
+let bird=null,nextBird=0;
+function drawBird(b,now){const f=Math.sin(now/90)*7;ctx.save();ctx.translate(b.x,b.y);ctx.scale(b.dir,1);ctx.fillStyle="rgba(30,25,25,.85)";ctx.beginPath();ctx.moveTo(-22,-f);ctx.quadraticCurveTo(-10,-4,0,2);ctx.quadraticCurveTo(10,-4,22,-f);ctx.quadraticCurveTo(10,2,0,6);ctx.quadraticCurveTo(-10,2,-22,-f);ctx.fill();ctx.restore()}
+
+/* ---------- 聲音：五聲音階，畫到哪裡就彈到哪裡 ---------- */
+let AC=null,waveGain=null,windGain=null,echo=null,soundOn=true;
+const PENTA=[220,246.94,277.18,329.63,369.99,440,493.88,554.37,659.25,739.99,880];
+function initAudio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();const len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;AC.noise=buf;
  const mkNoise=(f,q)=>{const s=AC.createBufferSource();s.buffer=buf;s.loop=true;const fl=AC.createBiquadFilter();fl.type="lowpass";fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.value=0;s.connect(fl).connect(g).connect(AC.destination);s.start();return g};
- waveGain=mkNoise(500,.7);windGain=mkNoise(1400,.3)}catch(e){AC=null}}
-function bell(){if(!AC||!soundOn)return;const t=AC.currentTime;[[220,.25],[440,.12],[587,.08],[880,.05]].forEach(([f,a])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(a,t);g.gain.exponentialRampToValueAtTime(.0001,t+3.5);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+3.6)})}
-function chime(){if(!AC||!soundOn)return;const t=AC.currentTime;[523,659,784,1047].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.25);g.gain.linearRampToValueAtTime(.12,t+i*.25+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.25+2.5);o.connect(g).connect(AC.destination);o.start(t+i*.25);o.stop(t+i*.25+2.6)})}
+ waveGain=mkNoise(500,.7);windGain=mkNoise(1400,.3);
+ echo=AC.createDelay();echo.delayTime.value=.32;const fb=AC.createGain();fb.gain.value=.45;echo.connect(fb).connect(echo);echo.connect(AC.destination)}catch(e){AC=null}}
+function note(f,{type="triangle",dur=1.2,vol=.12,att=.005,wet=false,at=0}={}){if(!AC||!soundOn)return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(AC.destination);if(wet)g.connect(echo);o.start(t);o.stop(t+dur+.05)}
+function splash(vol=.35){if(!AC||!soundOn)return;const t=AC.currentTime,s=AC.createBufferSource();s.buffer=AC.noise;const f=AC.createBiquadFilter();f.type="bandpass";f.frequency.value=900;f.Q.value=.6;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+1.1);s.connect(f).connect(g).connect(AC.destination);s.start(t);s.stop(t+1.2);note(82,{type:"sine",dur:.9,vol:.25})}
+function bell(){[[220,.22],[440,.1],[587,.07],[880,.04]].forEach(([f,a])=>note(f,{type:"sine",dur:3.5,vol:a,wet:true}))}
+function chime(){[0,2,4,7,9].forEach((n,i)=>note(PENTA[n]*2,{type:"sine",dur:2.2,vol:.1,at:i*.12}))}
+const pitchAt=y=>PENTA[Math.max(0,Math.min(PENTA.length-1,Math.floor((1-y/H)*PENTA.length)))];
+let lastNote=0;
+function play(region,x,y,now){if(now-lastNote<110)return;lastNote=now;const f=pitchAt(y);
+ if(region==="sky")note(f*2,{type:"sine",dur:1.4,vol:.07,att:.02});
+ else if(region==="grass")note(f,{type:"triangle",dur:.9,vol:.13});
+ else if(region==="cave")note(f,{type:"sine",dur:1.2,vol:.06,wet:true});
+ else if(region==="sea")note(f/2,{type:"triangle",dur:.8,vol:.12})}
 const setG=(g,v)=>{if(g&&AC)g.gain.setTargetAtTime(soundOn?v:0,AC.currentTime,.15)};
 
-/* 指標 */
+/* ---------- 指標 ---------- */
 const stage=document.getElementById("stage");
-let last=null;
+let last=null,lastInput=performance.now();
 function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
-let lastInput=performance.now();
 stage.addEventListener("pointermove",e=>{lastInput=performance.now();const p=pos(e),now=performance.now();if(last){const dt=Math.max(8,now-last.t);const v=Math.hypot(p[0]-last.p[0],p[1]-last.p[1])/dt;S.speed+=(v-S.speed)*.35}last={p,t:now};S.hand=p});
 stage.addEventListener("pointerleave",()=>{S.hand=null;S.down=false;last=null});
-stage.addEventListener("pointerdown",e=>{lastInput=performance.now();stage.setPointerCapture(e.pointerId);S.down=true;S.hold=0;S.hand=pos(e);if(!S.present)stand()});
+stage.addEventListener("pointerdown",e=>{lastInput=performance.now();stage.setPointerCapture(e.pointerId);S.down=true;S.hold=0;S.hand=pos(e);if(!S.present){stand();return}
+ if(bird&&Math.hypot(S.hand[0]-bird.x,S.hand[1]-bird.y)<38){emit("ember",bird.x,bird.y,40,{max:3,l1:1.8});stamp(bird.x,bird.y,140,.9);[0,2,4,7].forEach((n,i)=>note(PENTA[n+3]*2,{type:"sine",dur:1.5,vol:.1,at:i*.08}));toast("黑鳶掠過！",bird.x,bird.y-20,"#ffd27a");bird=null}});
 stage.addEventListener("pointerup",()=>{S.down=false;S.hold=0});
 const bStand=document.getElementById("bStand");
-function stand(){initAudio();if(AC&&AC.state==="suspended")AC.resume();S.present=!S.present;S.fading=!S.present;bStand.classList.toggle("on",S.present);bStand.textContent=S.present?"離開（10 秒後回到黑白）":"進入仙洞";if(!S.present)S.leaveAt=performance.now()}
+function stand(){initAudio();if(AC&&AC.state==="suspended")AC.resume();S.present=!S.present;S.fading=!S.present;bStand.classList.toggle("on",S.present);bStand.textContent=S.present?"離開（10 秒後回到黑白）":"進入仙洞";if(S.present){lastInput=performance.now();if(!S.startT)S.startT=performance.now();note(PENTA[5],{type:"sine",dur:2,vol:.08,wet:true})}else S.leaveAt=performance.now()}
 bStand.onclick=stand;
-document.getElementById("bFull").onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen();if(p&&p.catch)p.catch(()=>{msg.textContent="這個瀏覽器不允許全螢幕"})}catch(e){msg.textContent="這個瀏覽器不允許全螢幕"}};
-document.getElementById("bReset").onclick=()=>{mctx.clearRect(0,0,W,H);S.found=[0,0,0];S.unlock=0;S.energy=0;S.done={};KEYS.forEach(k=>R[k].cov=0);vp.style.opacity=0;[...vp.children].forEach(s=>s.style.opacity=0)};
+function resetAll(){mctx.clearRect(0,0,W,H);S.found=[0,0,0];S.unlock=0;S.energy=0;S.done={};S.startT=S.present?performance.now():0;S.doneT=0;KEYS.forEach(k=>R[k].cov=0);blooms.length=0;parts.length=0;lineDone.fill(0);vp.style.opacity=0;[...vp.children].forEach(s=>s.style.opacity=0);timer.textContent="";document.querySelectorAll(".pl").forEach(l=>l.classList.remove("done"));document.querySelectorAll(".pl span").forEach(s=>s.classList.remove("on"))}
+document.getElementById("bReset").onclick=resetAll;
 const bSound=document.getElementById("bSound");
 bSound.onclick=()=>{soundOn=!soundOn;bSound.textContent=soundOn?"聲音：開":"聲音：關";bSound.setAttribute("aria-pressed",soundOn)};
+document.getElementById("bFull").onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen();if(p&&p.catch)p.catch(()=>{msg.textContent="這個瀏覽器不允許全螢幕"})}catch(e){msg.textContent="這個瀏覽器不允許全螢幕"}};
 
-let lastCov=0,lastT=performance.now(),unlockT=0;
+/* ---------- 主迴圈 ---------- */
+let lastCov=0,lastT=performance.now(),unlockT=0,crashT=0,lastDial=dial.value;
+const prog={sky:0,grass:0,cave:0,sea:0};
+function updatePoem(){
+ const p=[[prog.sky,4,prog.grass,3],[prog.cave,7],[S.found.reduce((a,b)=>a+b,0)/3,7],[prog.sea,7]];
+ p.forEach((v,i)=>{const spans=document.querySelectorAll(`#pl${i} span`);let lit;
+  if(i===0)lit=[...Array(4)].map((_,j)=>v[0]*4>=j+1).concat([...Array(3)].map((_,j)=>v[2]*3>=j+1));
+  else lit=[...Array(7)].map((_,j)=>v[0]*7>=j+.999);
+  spans.forEach((s,j)=>s.classList.toggle("on",lit[j]));
+  const full=lit.every(Boolean);if(full&&!lineDone[i]){lineDone[i]=1;document.getElementById("pl"+i).classList.add("done");[0,2,4].forEach((n,k)=>note(PENTA[n+i]*2,{type:"sine",dur:1.6,vol:.09,at:k*.1}));const c=[[620,90],[230,330],[200,200],[620,400]][i];toast(["晨霞已現","佳景勝桃源","仙蹤可尋","怒濤正喧"][i],c[0],c[1],"#ffe3b0")}
+  else if(!full&&lineDone[i]){lineDone[i]=0;document.getElementById("pl"+i).classList.remove("done")}})}
 function frame(now){
  const dt=Math.min(.1,(now-lastT)/1000);lastT=now;
  if(S.present&&now-lastInput>30000)stand();
  const active=S.present||(S.fading&&now-S.leaveAt<10000);
- if(S.fading&&now-S.leaveAt>=10000){mctx.globalCompositeOperation="destination-out";mctx.fillStyle="rgba(0,0,0,.035)";mctx.fillRect(0,0,W,H);mctx.globalCompositeOperation="source-over";S.unlock=Math.max(0,S.unlock-dt/2.5);S.found=[0,0,0];S.done={};if(S.unlock===0){vp.style.opacity=0;[...vp.children].forEach(s=>s.style.opacity=0)}}
+ if(S.fading&&now-S.leaveAt>=10000){mctx.globalCompositeOperation="destination-out";mctx.fillStyle="rgba(0,0,0,.035)";mctx.fillRect(0,0,W,H);mctx.globalCompositeOperation="source-over";S.unlock=Math.max(0,S.unlock-dt/2.5);S.found=[0,0,0];S.done={};blooms.length=0;S.startT=0;S.doneT=0;timer.textContent="";if(S.unlock===0){vp.style.opacity=0;[...vp.children].forEach(s=>s.style.opacity=0)}}
  S.wake+=((active?1:0)-S.wake)*Math.min(1,dt*1.5);
- let spot=null,wind=0;
- if(S.present&&S.hand){const[x,y]=S.hand,r=regionAt(x,y),sp=S.speed;
-  if(r==="sky"&&sp>.45){const s=Math.min(1,sp/2);stamp(x,y,60+40*s,.18+.2*s);stamp(x+(Math.random()-.5)*80,y+(Math.random()-.5)*50,45,.12);wind=Math.min(1,.3+s)}
-  if(r==="cave"){spot=[x,y];stamp(x,y,50,.06);BUD.forEach(([u,v],i)=>{if(!S.found[i]&&Math.hypot(x-u,y-v)<30){S.found[i]=1;stamp(u,v,110,1);bell()}})}
-  if(r==="sea")S.energy+=(Math.min(1,sp/1.4)-S.energy)*Math.min(1,dt*3);else S.energy*=Math.exp(-dt*.8);
-  if(r==="grass"&&S.down){S.hold+=dt;const g=Math.min(1,S.hold/2.5);stamp(x,y,40+120*g,.08)}
+ let spot=null,wind=0,region=null;
+ if(S.present&&S.hand){const[x,y]=S.hand,sp=S.speed;region=regionAt(x,y);
+  if(region==="sky"&&sp>.4){const s=Math.min(1,sp/2);stamp(x,y,60+40*s,.18+.2*s);stamp(x+rnd(-40,40),y+rnd(-25,25),45,.12);emit("ember",x,y,2+s*4|0,{vy:-.5,max:1.5});wind=Math.min(1,.3+s);play("sky",x,y,now)}
+  if(region==="cave"){spot=[x,y];stamp(x,y,50,.06);if(sp>.15){emit("spark",x+rnd(-30,30),y+rnd(-30,30),1,{max:.3,s0:4,s1:9});play("cave",x,y,now)}
+   BUD.forEach(([u,v],i)=>{if(!S.found[i]&&Math.hypot(x-u,y-v)<30){S.found[i]=1;stamp(u,v,110,1);bell();emit("spark",u,v,30,{max:3,s0:6,s1:14,l1:1.6});parts.push({type:"ring",x:u,y:v,vx:0,vy:0,life:0,max:1.2});toast(`佛像 ${S.found.reduce((a,b)=>a+b,0)}/3`,u,v-40,"#ffd27a")}})}
+  if(region==="sea"){S.energy+=(Math.min(1,sp/1.4)-S.energy)*Math.min(1,dt*3);if(sp>.5){emit("spray",x,y,2,{vy:-1.5,min:.5,max:2.5,s0:1.5,s1:3.5});play("sea",x,y,now)}}else S.energy*=Math.exp(-dt*.8);
+  if(region==="grass"&&S.down){S.hold+=dt;const g=Math.min(1,S.hold/2.5);stamp(x,y,40+120*g,.08);
+   if(Math.random()<.25)emit("petal",x+rnd(-20,20),y,1,{vy:-1,max:1,s0:3,s1:6,c:Math.random()<.5?"#f28aa0":"#9bd37a"});
+   if(blooms.length<60&&Math.random()<dt*5){const a=rnd(0,7),r=rnd(0,30+90*g);blooms.push({x:x+Math.cos(a)*r,y:y+Math.sin(a)*r,r:rnd(7,14),g:0,rot:rnd(0,6),c:["#f28aa0","#ffffff","#f6b04a","#e96f8a"][Math.random()*4|0]});play("grass",x,y-r,now)}}
  }else S.energy*=Math.exp(-dt*.8);
- if(S.present&&S.energy>.15){for(let i=0;i<1+S.energy*3;i++){const x=350+Math.random()*450,y=260+Math.random()*260;if(ctx.isPointInPath(R.sea.p,x,y))stamp(x,y,40+50*S.energy,.1*S.energy)}}
- if(now-lastCov>350){lastCov=now;const d=mctx.getImageData(0,0,W,H).data;
-  for(const k of KEYS){let s=0;for(const i of R[k].pts)s+=d[i];R[k].cov=s/(255*R[k].pts.length);const v=Math.min(1,R[k].cov/R[k].need);document.getElementById("m_"+k).style.width=v*100+"%";document.getElementById("v_"+k).textContent=Math.round(v*100)+"%";S.done[k]=k==="cave"?(R[k].cov>=R[k].need&&S.found.every(Boolean)):R[k].cov>=R[k].need}
-  const nb=S.found.reduce((a,b)=>a+b,0);document.getElementById("m_bud").style.width=nb/3*100+"%";document.getElementById("v_bud").textContent=nb+"/3";
-  if(S.present&&S.unlock===0&&KEYS.every(k=>S.done[k])){S.unlock=.001;unlockT=now;chime()}
-  msg.textContent=!S.present?(S.fading&&now-S.leaveAt<10000?`觀眾離開… ${Math.ceil((10000-(now-S.leaveAt))/1000)} 秒後回到黑白`:"點一下畫面，進入仙洞"):S.unlock>0?"詩境解鎖：轉動曉夜旋鈕看看":HINT[KEYS.find(k=>!S.done[k])]}
+ if(S.present&&S.energy>.15){for(let i=0;i<1+S.energy*3;i++){const x=rnd(350,800),y=rnd(260,520);if(ctx.isPointInPath(R.sea.p,x,y))stamp(x,y,40+50*S.energy,.1*S.energy)}}
+ /* 怒濤：浪夠大就拍岸 */
+ if(S.present&&S.energy>.6&&now-crashT>1300){crashT=now;const pts=[[400,420],[470,350],[560,330],[640,450],[520,470]],c=pts[Math.random()*pts.length|0];emit("spray",c[0],c[1],60,{vy:-3,min:1,max:5,s0:2,s1:5,l0:.8,l1:1.6});S.shake=.35;splash(.3+.3*S.energy);stamp(c[0],c[1],120,.5);if(Math.random()<.5)toast("轟！",c[0],c[1]-60,"#dff3ff")}
+ /* 黑鳶 */
+ if(S.present&&R.sky.cov>.15&&!bird&&now>nextBird){bird={x:820,y:rnd(40,170),dir:1,vy:rnd(-.3,.3)};nextBird=now+rnd(7000,12000)}
+ if(bird){bird.x-=2.2*60*dt;bird.y+=bird.vy+Math.sin(now/400);if(bird.x<440)bird=null}
+ /* 曉夜轉盤：轉動時有音 */
+ if(dial.value!==lastDial){if(Math.abs(dial.value-lastDial)>=4){note(pitchAt(H*(1-dial.value/100)),{type:"sine",dur:.6,vol:.05});lastDial=dial.value}}
+ if(now-lastCov>300){lastCov=now;const d=mctx.getImageData(0,0,W,H).data;
+  for(const k of KEYS){let s=0;for(const i of R[k].pts)s+=d[i];R[k].cov=s/(255*R[k].pts.length);prog[k]=Math.min(1,R[k].cov/R[k].need);S.done[k]=k==="cave"?(R[k].cov>=R[k].need&&S.found.every(Boolean)):R[k].cov>=R[k].need}
+  updatePoem();
+  if(S.present&&S.unlock===0&&KEYS.every(k=>S.done[k])){S.unlock=.001;unlockT=now;S.doneT=now;chime();for(let i=0;i<80;i++)emit("petal",rnd(0,800),rnd(-40,0),1,{vy:1,max:1,s0:4,s1:8,l0:2.5,l1:4,c:["#f28aa0","#ffffff","#f6b04a"][i%3]});const sec=Math.round((now-S.startT)/1000);timer.textContent=`你用了 ${Math.floor(sec/60)} 分 ${sec%60} 秒喚醒仙洞`}
+  msg.textContent=!S.present?(S.fading&&now-S.leaveAt<10000?`觀眾離開… ${Math.ceil((10000-(now-S.leaveAt))/1000)} 秒後回到黑白`:"點一下畫面，進入仙洞"):S.unlock>0?"詩境解鎖！拖曳曉夜轉盤，看看夜晚的仙洞":HINT[KEYS.find(k=>!S.done[k])]}
  if(S.unlock>0&&S.present){S.unlock=Math.min(1,S.unlock+dt/2.5);vp.style.opacity=1;[...vp.children].forEach((s,i)=>{if(now-unlockT>1500+i*1600)s.style.opacity=1})}
- /* 畫面 */
- ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;
+ /* ---------- 畫面 ---------- */
+ S.shake=Math.max(0,S.shake-dt);const sx=S.shake>0?rnd(-6,6)*S.shake/.35:0,sy=S.shake>0?rnd(-4,4)*S.shake/.35:0;
+ ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+ ctx.setTransform(1,0,0,1,sx,sy);
  if(bw.complete)ctx.drawImage(bw,0,0,W,H);
  if(col.complete){tctx.globalCompositeOperation="source-over";tctx.clearRect(0,0,W,H);tctx.drawImage(col,0,0,W,H);tctx.globalCompositeOperation="destination-in";tctx.drawImage(mask,0,0);ctx.drawImage(tmp,0,0);if(S.unlock>0){ctx.globalAlpha=S.unlock;ctx.drawImage(col,0,0,W,H);ctx.globalAlpha=1}}
- if(S.present&&!S.done.cave){ctx.save();ctx.clip(R.cave.p);if(spot){const g=ctx.createRadialGradient(spot[0],spot[1],10,spot[0],spot[1],120);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(10,8,6,.5)");ctx.fillStyle=g}else ctx.fillStyle="rgba(10,8,6,.5)";ctx.fillRect(0,0,W,H);ctx.restore()}
+ S.found.forEach((f,i)=>{if(f){const[u,v]=BUD[i],g=ctx.createRadialGradient(u,v,4,u,v,60);g.addColorStop(0,`rgba(255,220,140,${.35+.1*Math.sin(now/400+i)})`);g.addColorStop(1,"rgba(255,220,140,0)");ctx.globalCompositeOperation="lighter";ctx.fillStyle=g;ctx.fillRect(u-60,v-60,120,120);ctx.globalCompositeOperation="source-over"}});
+ if(S.present&&!S.done.cave){ctx.save();ctx.clip(R.cave.p);if(spot){const g=ctx.createRadialGradient(spot[0],spot[1],10,spot[0],spot[1],120);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(10,8,6,.55)");ctx.fillStyle=g}else ctx.fillStyle="rgba(10,8,6,.55)";ctx.fillRect(0,0,W,H);ctx.restore()}
  if(S.energy>.05){ctx.save();ctx.clip(R.sea.p);ctx.globalAlpha=.18*S.energy;ctx.fillStyle="#fff";for(let i=0;i<14;i++){const y=270+i*18+Math.sin(now/300+i)*6;ctx.fillRect(330,y,470,2+S.energy*2)}ctx.restore()}
- const e=dial.value/100;const keys=[[0,[255,214,180]],[.33,[255,255,255]],[.66,[120,140,215]],[1,[255,214,180]]];let tint=[255,255,255];
+ blooms.forEach(b=>drawBloom(b,dt));
+ if(bird)drawBird(bird,now);
+ /* 曉夜光色 */
+ const e=dial.value/100;const keys=[[0,[255,214,180]],[.33,[255,255,255]],[.66,[110,130,210]],[1,[255,214,180]]];let tint=[255,255,255];
  for(let i=0;i<3;i++){const[a,ca]=keys[i],[b,cb]=keys[i+1];if(e>=a&&e<=b){const k=(e-a)/(b-a);tint=ca.map((c,j)=>c+(cb[j]-c)*k)}}
  tint=tint.map(c=>255+(c-255)*S.wake);
- ctx.globalCompositeOperation="multiply";ctx.fillStyle=`rgb(${tint.map(Math.round).join(",")})`;ctx.fillRect(0,0,W,H);
- ctx.globalCompositeOperation="source-over";if(S.wake<1){ctx.fillStyle=`rgba(20,20,20,${.25*(1-S.wake)})`;ctx.fillRect(0,0,W,H)}
+ ctx.globalCompositeOperation="multiply";ctx.fillStyle=`rgb(${tint.map(Math.round).join(",")})`;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation="source-over";
+ /* 夜晚：星星與螢火蟲 */
+ const night=S.wake*Math.max(0,1-Math.abs(e-.66)/.22);
+ if(night>0.05){ctx.globalCompositeOperation="lighter";for(let i=0;i<40;i++){const x=480+((i*97)%320),y=(i*53)%200,tw=.5+.5*Math.sin(now/500+i*1.7);ctx.fillStyle=`rgba(255,255,230,${night*tw*.8})`;ctx.fillRect(x,y,2,2)}
+  while(flies.length<26)flies.push({x:rnd(0,330),y:rnd(250,510),a:rnd(0,7)});
+  flies.forEach(f=>{f.a+=rnd(-.3,.3);f.x+=Math.cos(f.a)*.6;f.y+=Math.sin(f.a)*.5;if(f.x<0||f.x>360||f.y<200||f.y>520){f.x=rnd(0,330);f.y=rnd(250,510)}const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,8);g.addColorStop(0,`rgba(210,255,140,${night*(.5+.5*Math.sin(now/300+f.a))})`);g.addColorStop(1,"rgba(210,255,140,0)");ctx.fillStyle=g;ctx.fillRect(f.x-8,f.y-8,16,16)});ctx.globalCompositeOperation="source-over"}
+ drawParts(dt);
+ /* 游標光圈：顏色告訴你手在哪一區 */
+ if(S.present&&S.hand){const[x,y]=S.hand,c=region?R[region].c:"#ffffff",r=14+Math.min(18,S.speed*10)+(S.down?6:0);ctx.globalCompositeOperation="lighter";ctx.strokeStyle=c;ctx.lineWidth=2.5;ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();ctx.globalAlpha=.25;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over"}
+ if(S.wake<1){ctx.fillStyle=`rgba(20,20,20,${.25*(1-S.wake)})`;ctx.fillRect(0,0,W,H)}
+ ctx.setTransform(1,0,0,1,0,0);
  setG(waveGain,active?.05+.25*S.energy+.04*S.wake:.015);setG(windGain,wind*.12);
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 }
+
 </script>
 </body>
 </html>
