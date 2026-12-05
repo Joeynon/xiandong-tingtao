@@ -18,7 +18,7 @@
 
 ## 開啟網頁簡報
 
-開啟 GitHub Pages 網址，或下載後直接用瀏覽器打開 `index.html`。
+線上版：https://joeynon.github.io/xiandong-tingtao/ （也可以下載後直接用瀏覽器打開 `index.html`）
 用 ← → 鍵翻頁，第 12 頁可以用滑鼠或手指試玩。
 
 ## 執行實品程式
