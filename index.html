@@ -73,6 +73,13 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
   </div>
 </section>
 
+<section class="slide divs" aria-label="第一部分 簡報">
+  <div class="wrap">
+    <div class="big">壹</div>
+    <h2>簡報：詩、流程與互動</h2>
+    <p class="lead">先讀懂這首詩，再看我們怎麼把它拆成一步一步的互動。</p>
+  </div>
+</section>
 <!-- 詩與詮釋 -->
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center}
@@ -143,6 +150,51 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
 </style>
 <div id="steps" style="display:contents"></div>
 
+<section class="slide" aria-label="互動邏輯">
+  <div class="wrap">
+    <div class="kicker">三、互動邏輯</div>
+    <h2>輸入、判斷、回饋、體驗</h2>
+    <div class="flow">
+      <div><h3>輸入</h3><ul><li>滑鼠移動、按住</li><li>手指觸控</li><li>曉夜轉盤</li></ul></div>
+      <div><h3>判斷</h3><ul><li>手在哪一區</li><li>揮動速度</li><li>按住時間</li><li>是否靠近佛像</li></ul></div>
+      <div><h3>回饋</h3><ul><li>該區逐步上色</li><li>洞穴光照、海面波光</li><li>風聲、浪聲、鐘聲</li></ul></div>
+      <div><h3>體驗</h3><ul><li>四區完成，詩句浮現</li><li>無人操作，回到黑白</li></ul></div>
+    </div>
+    <div class="site">
+      <div><b>同一個動作，不同意義</b>揮手在天空是拂霞，在海面是掀浪；手在哪裡，就作用在哪裡</div>
+      <div><b>距離越近、揮得越快</b>映射成霞光越亮、浪越高、濤聲越響</div>
+      <div><b>直接打開就能玩</b>電腦、平板、手機都能用，不需要安裝，投影即可展示</div>
+    </div>
+  </div>
+</section>
+<style>
+.divs{background:radial-gradient(120% 90% at 80% 20%,#24303a 0%,var(--bg) 60%)}
+.divs .big{font-family:"Noto Serif TC",serif;font-size:clamp(64px,10vw,140px);color:var(--coral);opacity:.9;line-height:1}
+.divs h2{font-size:clamp(36px,5vw,64px);margin:10px 0 14px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;color:var(--mute);font-weight:500;font-size:13px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-family:"Noto Serif TC",serif;font-weight:700;white-space:nowrap}
+.tbl td b{color:var(--coral);font-weight:700}
+.tbl small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.tbl .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:2px 4px 0 0;color:var(--mute)}
+.steps8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps8 div{background:var(--bg2);border-radius:12px;padding:14px 16px}
+.steps8 b{display:block;font-family:"Noto Serif TC",serif;font-size:18px;margin-bottom:4px}
+.steps8 b::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--coral);color:#1a1a1a;font-family:"Noto Sans TC",sans-serif;font-size:13px;margin-right:8px;vertical-align:2px}
+.steps8 small{color:var(--mute);font-size:14px;line-height:1.6;display:block}
+.who2{font-size:13px;color:var(--leaf);margin-top:6px}
+@media(max-width:820px){.steps8{grid-template-columns:1fr}.tbl{font-size:14px}}
+@media(max-width:600px){.tbl thead{display:none}.tbl tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:3px 0}}
+</style>
+<section class="slide divs" aria-label="第二部分 互動式網頁">
+  <div class="wrap">
+    <div class="big">貳</div>
+    <h2>互動式網頁</h2>
+    <p class="lead">打開網址就能玩：一步完成一句詩，共六步。下一頁請大家上台試玩。</p>
+  </div>
+</section>
 <!-- 互動體驗 -->
 <style>
 .sim{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,2.5vw,36px);align-items:start}
@@ -192,7 +244,7 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
 </style>
 <section class="slide" aria-label="互動體驗" id="sim">
   <div class="wrap">
-    <div class="kicker">三、現場試玩</div>
+    <div class="kicker">現場試玩</div>
     <h2 style="margin-bottom:16px">用滑鼠或手指，當作你的手</h2>
     <div class="sim">
       <div class="stage" id="stage">
@@ -233,23 +285,7 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
 .site b{display:block;font-family:"Noto Serif TC",serif;font-size:18px;margin-bottom:4px}
 @media(max-width:820px){.flow,.site{grid-template-columns:1fr}.flow>div:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-27px;transform:none}}
 </style>
-<section class="slide" aria-label="互動邏輯">
-  <div class="wrap">
-    <div class="kicker">四、互動邏輯</div>
-    <h2>輸入、判斷、回饋、體驗</h2>
-    <div class="flow">
-      <div><h3>輸入</h3><ul><li>滑鼠移動、按住</li><li>手指觸控</li><li>曉夜轉盤</li></ul></div>
-      <div><h3>判斷</h3><ul><li>手在哪一區</li><li>揮動速度</li><li>按住時間</li><li>是否靠近佛像</li></ul></div>
-      <div><h3>回饋</h3><ul><li>該區逐步上色</li><li>洞穴光照、海面波光</li><li>風聲、浪聲、鐘聲</li></ul></div>
-      <div><h3>體驗</h3><ul><li>四區完成，詩句浮現</li><li>無人操作，回到黑白</li></ul></div>
-    </div>
-    <div class="site">
-      <div><b>同一個動作，不同意義</b>揮手在天空是拂霞，在海面是掀浪；手在哪裡，就作用在哪裡</div>
-      <div><b>距離越近、揮得越快</b>映射成霞光越亮、浪越高、濤聲越響</div>
-      <div><b>直接打開就能玩</b>電腦、平板、手機都能用，不需要安裝，投影即可展示</div>
-    </div>
-  </div>
-</section>
+
 
 <!-- 進度 -->
 <style>
@@ -261,23 +297,91 @@ h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
 .ok h3{color:var(--leaf)}.nx h3{color:var(--sea)}
 @media(max-width:820px){.cols{grid-template-columns:1fr}}
 </style>
-<section class="slide" aria-label="成果與下一步">
+
+
+
+<section class="slide divs" aria-label="第三部分 實體化">
   <div class="wrap">
-    <div class="kicker">五、成果與下一步</div>
-    <h2>打開網址，就能走進仙洞</h2>
-    <div class="cols">
-      <div class="ok"><h3>已完成</h3><ol>
-        <li>詩的詮釋與八步驟互動流程<small>文創組：插畫、動畫、互動規劃</small></li>
-        <li>網頁互動版<small>霞、草、洞、濤四區上色，曉夜轉盤，詩句解鎖</small></li>
-        <li>聲音回饋<small>風聲、浪聲、鐘聲、解鎖鈴聲</small></li>
-        <li>上線網址<small>joeynon.github.io/xiandong-tingtao</small></li>
-      </ol></div>
-      <div class="nx"><h3>可以再加強</h3><ol>
-        <li>正式分層插畫<small>讓上色邊界貼合畫面中的天空、草木、洞穴與海浪</small></li>
-        <li>真實聲音<small>錄製海浪聲與古典吟誦，解鎖時播放</small></li>
-        <li>更多細節動畫<small>例如黑鳶飛過、霧氣飄動、燈火搖曳</small></li>
-        <li>試玩回饋<small>請同學試玩，調整難度與提示文字</small></li>
-      </ol></div>
+    <div class="big">參</div>
+    <h2>實體化：電機系的零件</h2>
+    <p class="lead">把滑鼠換成真正的感測器。同一個網頁直接當作展場程式，Arduino 透過 USB 把感測值送進瀏覽器，觀眾用手、用聲音、用燈籠走完六句詩。</p>
+  </div>
+</section>
+
+<section class="slide" aria-label="每一步用什麼零件">
+  <div class="wrap">
+    <div class="kicker">一、每一步用什麼零件</div>
+    <h2 style="margin-bottom:14px">一句詩，一組感測器</h2>
+    <table class="tbl">
+      <thead><tr><th>詩句</th><th>觀眾動作</th><th>輸入零件</th><th>實體回饋</th></tr></thead>
+      <tbody>
+        <tr><td>進入／離開</td><td>站上腳印、離開</td><td><b>VL53L0X 雷射測距</b><small>量到 1.5 公尺內有人站定 2 秒就開始；離開 10 秒重置</small></td><td>投影從黑白亮起<span class="tag">投影機</span></td></tr>
+        <tr><td>洞口霞蒸</td><td>在天空前左右揮手</td><td><b>HC-SR04 超音波 ×2</b><small>左右各一顆，手輪流擋過兩邊就算「揮一下」</small></td><td>霞光暈染、風聲<span class="tag">WS2812 燈條轉暖橘</span></td></tr>
+        <tr><td>草色喧</td><td>按住台座上的花苞</td><td><b>MPR121 電容觸控</b><small>4 個 3D 列印花苞，內貼銅箔當電極</small></td><td>花開<span class="tag">花苞內 WS2812 燈珠：發光→熄滅</span></td></tr>
+        <tr><td>此中佳景勝桃源</td><td>從底座拿起燈籠</td><td><b>磁簧開關＋磁鐵</b><small>燈籠底部藏磁鐵，拿起時開關斷開</small></td><td>洞穴點亮<span class="tag">燈籠內 LED 亮起</span></td></tr>
+        <tr><td>仙蹤未卜棲何處</td><td>傾斜燈籠四處照</td><td><b>MPU-6050 六軸姿態</b><small>燈籠往哪裡傾斜，畫面上的光就往哪裡移</small></td><td>靠近佛像時燈籠震動<span class="tag">震動馬達</span></td></tr>
+        <tr><td>惟聽怒濤</td><td>對著海拍手、吶喊</td><td><b>MAX4466 麥克風</b><small>聲音越大浪越高，累積三次拍岸</small></td><td>拍岸震動<span class="tag">低音喇叭</span><span class="tag">燈條閃白</span></td></tr>
+        <tr><td>曉夜喧</td><td>轉動時間旋鈕</td><td><b>EC11 旋轉編碼器</b><small>3D 列印日月造型旋鈕</small></td><td>天色轉夜<span class="tag">燈條轉靛藍</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide" aria-label="系統架構">
+  <div class="wrap">
+    <div class="kicker">二、系統架構</div>
+    <h2>網頁就是展場程式</h2>
+    <div class="flow">
+      <div><h3>感測輸入</h3><ul><li>VL53L0X 測距</li><li>HC-SR04 ×2</li><li>MPR121 觸控</li><li>磁簧開關、MPU-6050</li><li>MAX4466、EC11</li></ul></div>
+      <div><h3>控制器</h3><ul><li>Arduino Uno</li><li>每秒回傳約 30 筆感測值</li><li>控制燈條與震動馬達</li></ul></div>
+      <div><h3>網頁</h3><ul><li>Chrome 的 Web Serial 讀取 USB</li><li>感測值取代滑鼠</li><li>六步驟流程不用改</li></ul></div>
+      <div><h3>輸出</h3><ul><li>投影機 ×1</li><li>喇叭（含低音）</li><li>WS2812B 燈條</li><li>震動馬達</li></ul></div>
+    </div>
+    <div class="site">
+      <div><b>投影幕</b>投出整幅詩境；兩顆超音波藏在幕前左右兩側</div>
+      <div><b>互動台座</b>4 個花苞、燈籠底座、時間旋鈕、麥克風；Arduino 收在台座裡</div>
+      <div><b>站位區</b>地面貼腳印，測距感測器對準站位；燈條沿台座邊緣</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" aria-label="零件清單與預算">
+  <div class="wrap">
+    <div class="kicker">三、零件清單</div>
+    <h2 style="margin-bottom:14px">約 NT$ 2,000～3,000</h2>
+    <table class="tbl">
+      <thead><tr><th>零件</th><th>數量</th><th>用途</th><th class="num">參考價格</th></tr></thead>
+      <tbody>
+        <tr><td>Arduino Uno（相容板）</td><td>1</td><td>讀取所有感測器、控制燈條</td><td class="num">NT$ 300–700</td></tr>
+        <tr><td>VL53L0X 雷射測距</td><td>1</td><td>偵測有人站定、離開</td><td class="num">NT$ 150–250</td></tr>
+        <tr><td>HC-SR04 超音波</td><td>2</td><td>偵測左右揮手</td><td class="num">NT$ 60–120</td></tr>
+        <tr><td>MPR121 電容觸控</td><td>1</td><td>4 個花苞觸控</td><td class="num">NT$ 150–300</td></tr>
+        <tr><td>磁簧開關＋釹磁鐵</td><td>1 組</td><td>偵測拿起燈籠</td><td class="num">NT$ 30–60</td></tr>
+        <tr><td>MPU-6050 六軸</td><td>1</td><td>燈籠傾斜控制光</td><td class="num">NT$ 100–150</td></tr>
+        <tr><td>震動馬達＋2N2222</td><td>1 組</td><td>找到佛像時震動</td><td class="num">NT$ 30–60</td></tr>
+        <tr><td>MAX4466 麥克風</td><td>1</td><td>偵測拍手、吶喊</td><td class="num">NT$ 100–150</td></tr>
+        <tr><td>EC11 旋轉編碼器</td><td>1</td><td>曉夜旋鈕</td><td class="num">NT$ 30–80</td></tr>
+        <tr><td>WS2812B 燈條＋5V 電源</td><td>1 公尺</td><td>花苞燈珠、氛圍燈</td><td class="num">NT$ 300–500</td></tr>
+        <tr><td>銅箔、杜邦線、麵包板、PLA</td><td>1 批</td><td>電極、接線、3D 列印外殼</td><td class="num">NT$ 200–300</td></tr>
+      </tbody>
+    </table>
+    <p class="lead" style="font-size:13px;margin-top:10px">價格為一般電子材料行行情估計，實際以購買為準。投影機、喇叭、電腦、3D 列印機使用學校設備。</p>
+  </div>
+</section>
+
+<section class="slide" aria-label="實作步驟">
+  <div class="wrap">
+    <div class="kicker">四、實作步驟</div>
+    <h2>從網頁到展場，八個階段</h2>
+    <div class="steps8">
+      <div><b>網頁互動定稿</b><small>六步驟流程、音效、畫面（已完成）</small><div class="who2">電機＋文創</div></div>
+      <div><b>單顆感測器測試</b><small>每個零件單獨接 Arduino，用序列埠看數值、訂門檻</small><div class="who2">電機</div></div>
+      <div><b>網頁接上 Arduino</b><small>加入 Web Serial，感測值取代滑鼠；保留滑鼠當備案</small><div class="who2">電機</div></div>
+      <div><b>3D 列印外殼</b><small>花苞、燈籠、日月旋鈕、台座；花苞貼銅箔、裝燈珠</small><div class="who2">文創＋電機</div></div>
+      <div><b>正式插畫與聲音</b><small>分層插畫、區域遮罩、海浪錄音、古典吟誦</small><div class="who2">文創</div></div>
+      <div><b>整合組裝</b><small>零件裝進台座，整理走線，燈條沿邊黏貼</small><div class="who2">電機</div></div>
+      <div><b>現場校正</b><small>依投影光線、距離、環境噪音調整門檻</small><div class="who2">全組</div></div>
+      <div><b>試玩與記錄</b><small>請同學試玩修正難度，全程拍照錄影</small><div class="who2">全組</div></div>
     </div>
   </div>
 </section>
